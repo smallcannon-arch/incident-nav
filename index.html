@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="給高級中等以下學校承辦人的校園性別事件、校園霸凌事件程序與期限對照：下一步、期限、要通知誰。">
+<title>校園性平霸凌程序導航</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/deadline.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="band"><div class="wrap">
+  <div><h1>校園性平霸凌程序導航</h1><p class="sub">給承辦人的程序與期限對照：下一步、期限、要通知誰。</p></div>
+  <div class="meta" id="meta">法規基準日 <b>載入中</b></div>
+</div></header>
+<p class="draft band" id="draft" hidden></p>
+
+<nav class="band" aria-label="入口"><div class="wrap">
+  <a href="#now" class="urgent" data-v="now"><span class="k">剛接到消息<span class="wide">，先看這裡</span></span><span class="d">24 小時內要做的三件事</span></a>
+  <a href="#calc" data-v="calc"><span class="k">查期限</span><span class="d">選節點，算到期日</span></a>
+  <a href="#triage" data-v="map"><span class="k">看流程</span><span class="d">先分流，再看性平或霸凌路線</span></a>
+</div></nav>
+
+<main class="band" id="main" tabindex="-1"><div class="wrap">
+
+<section id="v-now" aria-labelledby="h-now">
+  <h2 id="h-now">先做這三件事</h2>
+  <p class="lead">還不確定是性平還是霸凌，也照這三件做。</p>
+  <div class="now"><ol>
+    <li><span class="no" aria-hidden="true">1</span><div><h3>24 小時內通報，不用等查清楚</h3><p>知悉「疑似」事件就要通報：先報學校的權責人員，由權責人員在 24 小時內完成校安通報；涉及性侵害、兒少保護等情形，同一時限內另向社政主管機關通報。</p><p class="law">性別平等教育法第22條第1項；校園霸凌防制準則第17條第1、2項；校園安全及災害事件通報作業要點第6點；兒童及少年福利與權益保障法第53條第1項；性侵害犯罪防治法第11條第1項</p></div></li>
+    <li><span class="no" aria-hidden="true">2</span><div><h3>向學校指定的窗口報告，記下知悉的日期和時間</h3><p>性平：學校防治規定所定權責人員，收件單位是學生事務處或教導處。霸凌：學校所定權責人員。之後的期限都從「知悉」「接獲」這些時間點起算。</p><p class="law">性別平等教育法第22條第1項；校園性別事件防治準則第19條第1項第2款；校園霸凌防制準則第17條第1項</p></div></li>
+    <li><span class="no" aria-hidden="true">3</span><div><h3>此刻不要做的事</h3><ul class="dont">
+      <li>可能與性或性別有關的事件：不要自己找學生問案情，不要請當事人寫自述或切結；事件交性平會處理。<span class="law">（校園性別事件防治準則第24條第7款；性別平等教育法第22條第3項）</span></li>
+      <li>不要刪除、隱匿任何證據；霸凌事件要先把監視畫面、訊息紀錄等保全下來。<span class="law">（性別平等教育法第22條第2項；校園霸凌防制準則第23條）</span></li>
+      <li>不要對無關的人說出當事人、檢舉人是誰。<span class="law">（性別平等教育法第23條第2項；校園霸凌防制準則第17條第3項）</span></li>
+    </ul></div></li>
+  </ol></div>
+  <div class="go"><a class="btn" href="#triage">不確定是性平還是霸凌：分流</a><a class="btn seal" href="#calc">我要算期限</a></div>
+</section>
+
+<section id="v-triage" aria-labelledby="h-triage" hidden>
+  <h2 id="h-triage">分流</h2>
+  <p class="lead">一次一題，選完會告訴您走哪一條流程。答案只留在這個畫面，重新整理就清空。</p>
+  <div id="triage" class="triage"></div>
+  <p class="skipline">已經知道了：<button type="button" class="linkbtn" data-skip="gender">直接看性平流程</button>　<button type="button" class="linkbtn" data-skip="bully">直接看霸凌流程</button></p>
+</section>
+
+<section id="v-calc" aria-labelledby="h-calc" hidden>
+  <h2 id="h-calc">查期限</h2>
+  <p class="lead">選流程和期限，填起算日。日期只在這個畫面計算，不會存下來，也不會送出去。</p>
+  <div class="calc">
+    <div class="form">
+      <div class="field"><span class="lbl" id="lineLbl">流程</span><div class="seg" role="group" aria-labelledby="lineLbl"><button type="button" id="cg" aria-pressed="true">性平</button><button type="button" id="cb" aria-pressed="false">霸凌</button></div></div>
+      <div class="field"><label for="dsel">期限</label><select id="dsel"></select></div>
+      <div class="field"><label for="dstart" id="startLbl">起算日</label><input id="dstart" type="date" autocomplete="off"></div>
+      <div class="info" id="dinfo"></div>
+    </div>
+    <div class="result" id="res" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="v-map" aria-labelledby="h-map" hidden>
+  <h2 id="h-map">看流程</h2>
+  <p class="lead" id="mapLead"></p>
+  <div class="tabs">
+    <div class="seg" role="group" aria-label="流程"><button type="button" id="mg" aria-pressed="true">性平</button><button type="button" id="mb" aria-pressed="false">霸凌</button></div>
+    <div class="seg" role="group" aria-label="呈現方式"><button type="button" id="vr" aria-pressed="true">路線圖</button><button type="button" id="vt" aria-pressed="false">文字版</button></div>
+    <label class="toggle"><input type="checkbox" id="keyonly"> 只看有法定期限與常見瑕疵的站</label>
+  </div>
+  <div id="accept"></div>
+  <div id="route"></div>
+  <p class="skipline"><a href="#triage">回分流</a></p>
+</section>
+
+<div class="not"><b>這個工具不做什麼</b>：只整理中央法規的程序與期限，不判斷事件是否受理、是否成立，也不提供個案意見。您輸入的日期只在這台裝置的畫面上計算，不會存下來，也不會送出去；請不要輸入姓名或案情。
+  <ul>
+    <li>條文怎麼適用、期限有疑義：學校所屬主管機關（教育局、處）的性平或霸凌業務承辦人。</li>
+    <li>行為人是校長：主管機關（性別平等教育法第31條第1項但書；校園霸凌防制準則第18條第1項）。</li>
+    <li>行為人是教師、職員、工友的霸凌事件：學校校園事件處理會議，依高級中等以下學校教師解聘不續聘停聘或資遣辦法（校園霸凌防制準則第5條第3項、第19條第2項）。</li>
+    <li>兒少保護、性侵害的社政通報：所在地直轄市、縣（市）政府社政主管機關。</li>
+    <li>適用高級中等以下學校；幼兒園、實驗教育機構請洽主管機關。各縣市另有自治法規或作業規定的，以該縣市規定與主管機關說明為準。</li>
+  </ul>
+</div>
+</div></main>
+
+<footer class="band"><div class="wrap" id="foot">
+  <p><b>新竹市內湖國小總務處 江志宏</b>｜smallcannon@nhps.hc.edu.tw</p>
+  <p>本信箱只回覆工具問題，請勿寄送個案資料，也不提供個案諮詢。</p>
+  <p>本工具為程序參考，實際依主管機關與現行法規為準。</p>
+  <p id="footmeta"></p>
+</div></footer>
+<noscript><p class="band">這個工具需要啟用 JavaScript。</p></noscript>
+</body>
+</html>

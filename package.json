@@ -1,0 +1,8 @@
+{
+  "name": "campus-incident-nav",
+  "version": "0.1.0",
+  "private": true,
+  "description": "校園性平霸凌程序導航（靜態網頁，無後端）",
+  "scripts": { "test": "node tests/run-all.js", "serve": "node tests/serve.js" },
+  "license": "UNLICENSED"
+}

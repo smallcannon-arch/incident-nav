@@ -1,0 +1,566 @@
+[
+  {
+    "id": "G01",
+    "nodeId": "G01",
+    "track": "gender",
+    "label": "知悉與 24 小時通報",
+    "quote": "至遲不得超過二十四小時",
+    "amount": 24,
+    "unit": "hour",
+    "triggerLabel": "知悉時刻",
+    "triggerNote": "即時起算，假日照算（行政程序法第48條第1項）",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "none",
+    "lawRefs": [
+      {
+        "lawId": "L01",
+        "article": "第22條第1項"
+      }
+    ],
+    "lawText": "性別平等教育法第22條第1項"
+  },
+  {
+    "id": "G02",
+    "nodeId": "G02",
+    "track": "gender",
+    "label": "收件後交性平會",
+    "quote": "應於三日內交由所設之性別平等教育委員會調查處理",
+    "amount": 3,
+    "unit": "calendarDay",
+    "triggerLabel": "收件日",
+    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L01",
+        "article": "第33條第1項"
+      },
+      {
+        "lawId": "L03",
+        "article": "第19條第2項"
+      }
+    ],
+    "lawText": "性別平等教育法第33條第1項；校園性別事件防治準則第19條第2項"
+  },
+  {
+    "id": "G03",
+    "nodeId": "G03",
+    "track": "gender",
+    "label": "無管轄權的移送",
+    "quote": "應將該案件於七個工作日內移送其他有管轄權者",
+    "amount": 7,
+    "unit": "workDay",
+    "triggerLabel": "接獲申請或檢舉日",
+    "triggerNote": "條文未明定起算點；本站以接獲申請或檢舉日為事件日，始日不計",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "none",
+    "lawRefs": [
+      {
+        "lawId": "L03",
+        "article": "第16條第1項"
+      }
+    ],
+    "lawText": "校園性別事件防治準則第16條第1項"
+  },
+  {
+    "id": "G04",
+    "nodeId": "G04",
+    "track": "gender",
+    "label": "書面通知是否受理",
+    "quote": "應於二十日內以書面通知申請人、被害人或檢舉人是否受理",
+    "amount": 20,
+    "unit": "calendarDay",
+    "triggerLabel": "接獲申請或檢舉日",
+    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L01",
+        "article": "第32條第1項"
+      },
+      {
+        "lawId": "L03",
+        "article": "第21條第1項"
+      }
+    ],
+    "lawText": "性別平等教育法第32條第1項"
+  },
+  {
+    "id": "G05a",
+    "nodeId": "G05",
+    "track": "gender",
+    "label": "不受理的申復（對方期限）",
+    "quote": "接獲不受理通知之次日起二十日內",
+    "amount": 20,
+    "unit": "calendarDay",
+    "triggerLabel": "接獲不受理通知日",
+    "triggerNote": "接獲通知日之次日為第 1 日",
+    "startDayCounted": false,
+    "whoseDeadline": "party",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L01",
+        "article": "第32條第4項"
+      },
+      {
+        "lawId": "L03",
+        "article": "第21條第2項"
+      }
+    ],
+    "lawText": "性別平等教育法第32條第4項"
+  },
+  {
+    "id": "G05b",
+    "nodeId": "G05",
+    "track": "gender",
+    "label": "申復結果通知",
+    "quote": "於二十日內以書面通知申復人申復結果",
+    "amount": 20,
+    "unit": "calendarDay",
+    "triggerLabel": "接獲申復日",
+    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L03",
+        "article": "第21條第4項"
+      }
+    ],
+    "lawText": "校園性別事件防治準則第21條第4項"
+  },
+  {
+    "id": "G07",
+    "nodeId": "G07",
+    "track": "gender",
+    "label": "完成調查",
+    "quote": "應於受理申請或檢舉後二個月內完成調查",
+    "amount": 2,
+    "unit": "month",
+    "triggerLabel": "受理通知發文日",
+    "triggerNote": "條文寫「受理後」；本站依教育部105.8.4臺教學(三)字第1050095339號函，以書面通知受理之公文書日期之次日起算，請向主管機關確認現行適用",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": {
+      "maxTimes": 2,
+      "eachAmount": 1,
+      "eachUnit": "month",
+      "notify": [
+        "申請人",
+        "被害人",
+        "檢舉人",
+        "行為人"
+      ]
+    },
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L01",
+        "article": "第36條第1項"
+      },
+      {
+        "rulingId": "R05"
+      }
+    ],
+    "lawText": "性別平等教育法第36條第1項；教育部105.8.4臺教學(三)字第1050095339號函"
+  },
+  {
+    "id": "G11",
+    "nodeId": "G11",
+    "track": "gender",
+    "label": "議處並通知處理結果",
+    "quote": "應於接獲前項調查報告後二個月內……議處，並將處理之結果……通知",
+    "amount": 2,
+    "unit": "month",
+    "triggerLabel": "接獲調查報告日",
+    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L01",
+        "article": "第36條第3項"
+      }
+    ],
+    "lawText": "性別平等教育法第36條第3項"
+  },
+  {
+    "id": "G13a",
+    "nodeId": "G13",
+    "track": "gender",
+    "label": "處理結果的申復（對方期限）",
+    "quote": "得於收到書面通知次日起三十日內，以書面具明理由……申復",
+    "amount": 30,
+    "unit": "calendarDay",
+    "triggerLabel": "收到處理結果書面通知日",
+    "triggerNote": "收到通知日之次日為第 1 日",
+    "startDayCounted": false,
+    "whoseDeadline": "party",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L01",
+        "article": "第37條第1項"
+      },
+      {
+        "lawId": "L03",
+        "article": "第32條第3項"
+      }
+    ],
+    "lawText": "性別平等教育法第37條第1項"
+  },
+  {
+    "id": "G13b",
+    "nodeId": "G13",
+    "track": "gender",
+    "label": "申復審議決定",
+    "quote": "應即組成審議小組，並於三十日內作成附理由之決定",
+    "amount": 30,
+    "unit": "calendarDay",
+    "triggerLabel": "專責單位收件日",
+    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L03",
+        "article": "第32條第4項第1款"
+      }
+    ],
+    "lawText": "校園性別事件防治準則第32條第4項第1款"
+  },
+  {
+    "id": "G14",
+    "nodeId": "G14",
+    "track": "gender",
+    "label": "申復後救濟（對方期限）",
+    "quote": "得於接獲書面通知之次日起三十日內，依下列規定提起救濟",
+    "amount": 30,
+    "unit": "calendarDay",
+    "triggerLabel": "接獲申復結果書面通知日",
+    "triggerNote": "接獲通知日之次日為第 1 日",
+    "startDayCounted": false,
+    "whoseDeadline": "party",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L01",
+        "article": "第39條第1項"
+      }
+    ],
+    "lawText": "性別平等教育法第39條第1項"
+  },
+  {
+    "id": "G15",
+    "nodeId": "G15",
+    "track": "gender",
+    "label": "通報行為人次一就讀學校",
+    "quote": "應於知悉後一個月內，通報行為人次一就讀之學校",
+    "amount": 1,
+    "unit": "month",
+    "triggerLabel": "知悉轉學日",
+    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L01",
+        "article": "第28條第2項"
+      }
+    ],
+    "lawText": "性別平等教育法第28條第2項"
+  },
+  {
+    "id": "B01",
+    "nodeId": "B01",
+    "track": "bully",
+    "label": "知悉與 24 小時通報",
+    "quote": "前項通報至遲不得超過二十四小時",
+    "amount": 24,
+    "unit": "hour",
+    "triggerLabel": "知悉時刻",
+    "triggerNote": "即時起算，假日照算（行政程序法第48條第1項）",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "none",
+    "lawRefs": [
+      {
+        "lawId": "L04",
+        "article": "第17條第2項"
+      }
+    ],
+    "lawText": "校園霸凌防制準則第17條第2項"
+  },
+  {
+    "id": "B03",
+    "nodeId": "B03",
+    "track": "bully",
+    "label": "非調查學校的移送",
+    "quote": "應於三個工作日內將事件移送調查學校處理",
+    "amount": 3,
+    "unit": "workDay",
+    "triggerLabel": "接獲檢舉日",
+    "triggerNote": "條文未明定起算點；本站以接獲檢舉（知悉）日為事件日，始日不計",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "none",
+    "lawRefs": [
+      {
+        "lawId": "L04",
+        "article": "第19條第1項"
+      }
+    ],
+    "lawText": "校園霸凌防制準則第19條第1項"
+  },
+  {
+    "id": "B05",
+    "nodeId": "B05",
+    "track": "bully",
+    "label": "書面通知是否受理",
+    "quote": "應於接獲檢舉之日起二十個工作日內，以書面通知檢舉人是否受理",
+    "amount": 20,
+    "unit": "workDay",
+    "triggerLabel": "接獲檢舉之日",
+    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "none",
+    "lawRefs": [
+      {
+        "lawId": "L04",
+        "article": "第25條第4項"
+      }
+    ],
+    "lawText": "校園霸凌防制準則第25條第4項"
+  },
+  {
+    "id": "B06",
+    "nodeId": "B06",
+    "track": "bully",
+    "label": "不受理的陳情（對方期限）",
+    "quote": "於收受不受理決定之次日起三十日內",
+    "amount": 30,
+    "unit": "calendarDay",
+    "triggerLabel": "收受不受理決定日",
+    "triggerNote": "收受日之次日為第 1 日",
+    "startDayCounted": false,
+    "whoseDeadline": "party",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L04",
+        "article": "第26條"
+      }
+    ],
+    "lawText": "校園霸凌防制準則第26條"
+  },
+  {
+    "id": "B07",
+    "nodeId": "B07",
+    "track": "bully",
+    "label": "組成處理小組",
+    "quote": "應於審查小組決議受理之日起五個工作日內，組成處理小組",
+    "amount": 5,
+    "unit": "workDay",
+    "triggerLabel": "審查小組決議受理之日",
+    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "none",
+    "lawRefs": [
+      {
+        "lawId": "L04",
+        "article": "第27條第1項"
+      }
+    ],
+    "lawText": "校園霸凌防制準則第27條第1項"
+  },
+  {
+    "id": "B09",
+    "nodeId": "B09",
+    "track": "bully",
+    "label": "調和期間（逾期轉調查）",
+    "quote": "召開第一次調和會議之日起一個月，調和仍未成立",
+    "amount": 1,
+    "unit": "month",
+    "triggerLabel": "第一次調和會議之日",
+    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L04",
+        "article": "第32條第3款"
+      }
+    ],
+    "lawText": "校園霸凌防制準則第32條第3款"
+  },
+  {
+    "id": "B10a",
+    "nodeId": "B10",
+    "track": "bully",
+    "label": "完成調和報告",
+    "quote": "於調和成立之日起七個工作日內，應完成調和報告",
+    "amount": 7,
+    "unit": "workDay",
+    "triggerLabel": "調和成立之日",
+    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "none",
+    "lawRefs": [
+      {
+        "lawId": "L04",
+        "article": "第34條第1項"
+      }
+    ],
+    "lawText": "校園霸凌防制準則第34條第1項"
+  },
+  {
+    "id": "B10b",
+    "nodeId": "B10",
+    "track": "bully",
+    "label": "調和後終局實體處理",
+    "quote": "應於決議之日起十五個工作日內，作成……終局實體處理",
+    "amount": 15,
+    "unit": "workDay",
+    "triggerLabel": "防制委員會決議之日",
+    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "none",
+    "lawRefs": [
+      {
+        "lawId": "L04",
+        "article": "第35條第1項"
+      }
+    ],
+    "lawText": "校園霸凌防制準則第35條第1項"
+  },
+  {
+    "id": "B12",
+    "nodeId": "B12",
+    "track": "bully",
+    "label": "完成調和或調查報告",
+    "quote": "應於召開第一次調和或調查會議之日起二個月內，完成調和或調查報告",
+    "amount": 2,
+    "unit": "month",
+    "triggerLabel": "第一次調和或調查會議之日",
+    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": {
+      "maxTimes": 2,
+      "eachAmount": 1,
+      "eachUnit": "month",
+      "notify": [
+        "當事人"
+      ]
+    },
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L04",
+        "article": "第43條第1項"
+      }
+    ],
+    "lawText": "校園霸凌防制準則第43條第1項"
+  },
+  {
+    "id": "B14",
+    "nodeId": "B14",
+    "track": "bully",
+    "label": "終局實體處理",
+    "quote": "作成決議或收受調查學校決議之日起十五個工作日內，作成終局實體處理",
+    "amount": 15,
+    "unit": "workDay",
+    "triggerLabel": "決議或收受決議之日",
+    "triggerNote": "防制委員會決議日，或行為人現所屬學校收受決議日；始日不計",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "none",
+    "lawRefs": [
+      {
+        "lawId": "L04",
+        "article": "第46條第1項"
+      }
+    ],
+    "lawText": "校園霸凌防制準則第46條第1項"
+  },
+  {
+    "id": "B15",
+    "nodeId": "B15",
+    "track": "bully",
+    "label": "書面通知行為人及被行為人",
+    "quote": "應於十個工作日內以書面載明事實及理由，通知行為人及被行為人",
+    "amount": 10,
+    "unit": "workDay",
+    "triggerLabel": "作成終局實體處理之日",
+    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "none",
+    "lawRefs": [
+      {
+        "lawId": "L04",
+        "article": "第46條第2項"
+      }
+    ],
+    "lawText": "校園霸凌防制準則第46條第2項"
+  },
+  {
+    "id": "B16",
+    "nodeId": "B16",
+    "track": "bully",
+    "label": "被行為人陳情（對方期限）",
+    "quote": "於收受終局實體處理之次日起三十日內，得填具陳情書",
+    "amount": 30,
+    "unit": "calendarDay",
+    "triggerLabel": "收受終局實體處理日",
+    "triggerNote": "收受日之次日為第 1 日",
+    "startDayCounted": false,
+    "whoseDeadline": "party",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L04",
+        "article": "第49條"
+      }
+    ],
+    "lawText": "校園霸凌防制準則第49條"
+  }
+]
