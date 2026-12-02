@@ -23,7 +23,7 @@
 <nav class="band" aria-label="入口"><div class="wrap">
   <a href="#now" class="urgent" data-v="now"><span class="k">剛接到消息<span class="wide">，先看這裡</span></span><span class="d">24 小時內要做的三件事</span></a>
   <a href="#calc" data-v="calc"><span class="k">查期限</span><span class="d">選節點，算到期日</span></a>
-  <a href="#triage" data-v="map"><span class="k">看流程</span><span class="d">先分流，再看性平或霸凌路線</span></a>
+  <a href="#map" data-v="map"><span class="k">看流程</span><span class="d">性平、霸凌各一條路線</span></a>
 </div></nav>
 
 <main class="band" id="main" tabindex="-1"><div class="wrap">
@@ -66,6 +66,7 @@
 
 <section id="v-map" aria-labelledby="h-map" hidden>
   <h2 id="h-map" tabindex="-1">看流程</h2>
+  <p class="tri-hint">不確定該走性平還是霸凌，或行為人是教職員工？<a href="#triage">先回答幾題分流</a></p>
   <p class="lead" id="mapLead"></p>
   <div class="tabs">
     <div class="seg" role="group" aria-label="流程"><button type="button" id="mg" aria-pressed="true">性平</button><button type="button" id="mb" aria-pressed="false">霸凌</button></div>
@@ -74,7 +75,6 @@
   </div>
   <div id="accept"></div>
   <div id="route"></div>
-  <p class="skipline"><a href="#triage">回分流</a></p>
 </section>
 
 <div class="not"><b>這個工具不做什麼</b>：只整理中央法規的程序與期限，不判斷事件是否受理、是否成立，也不提供個案意見。您輸入的日期只在這台裝置的畫面上計算，不會存下來，也不會送出去；請不要輸入姓名或案情。
