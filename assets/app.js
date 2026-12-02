@@ -1,4 +1,4 @@
-/* 校園性平霸凌程序導航：畫面程式
+/* 校園性平霸凌承辦手冊：畫面程式
    隱私：不寫任何瀏覽器儲存、不把輸入放進網址、只讀本站自己的 JSON。 */
 (function () {
   "use strict";
@@ -133,7 +133,7 @@
       return;
     }
     const notes = [];
-    if (r.whoseDeadline === "party") notes.push(`<span class="party">這是對方的期限，供您預估</span>：學校不必在這天前做什麼，但通知書上的教示要寫對。`);
+    if (r.whoseDeadline === "party") notes.push(`<span class="party">這是對方的期限</span>，學校不必在這天前做什麼；通知書上寫給對方的期限要對。`);
     const ro = res.rollover;
     if (ro && ro.unknown) notes.push("假日資料未涵蓋，無法判斷是否可順延。");
     else if (ro) {
@@ -185,8 +185,8 @@
     $("mg").setAttribute("aria-pressed", t === "gender"); $("mb").setAttribute("aria-pressed", t === "bully");
     $("vr").setAttribute("aria-pressed", mode === "route"); $("vt").setAttribute("aria-pressed", mode === "text");
     $("mapLead").textContent = t === "gender"
-      ? "性平線：行為人為學生的校園性別事件，由事件管轄學校性平會調查處理。性平線畫實線、霸凌線畫虛線；實心的站有法定期限，可以直接算到期日。"
-      : "霸凌線：生對生的校園霸凌事件，由調查學校處理。霸凌線畫虛線、站是方形；實心的站有法定期限，可以直接算到期日。";
+      ? "行為人是學生的校園性別事件，由事件管轄學校的性平會調查處理。實心的站有法定期限，點開可以算到期日。"
+      : "學生對學生的校園霸凌事件，由調查學校處理。實心的站有法定期限，點開可以算到期日。";
     $("accept").innerHTML = `<div class="accept">${acceptHTML(S.triage.acceptance[t])}</div>`;
     const hasDl = (n) => n.deadlineIds && n.deadlineIds.length > 0;
     const list = S.nodes[t].filter((n) => !ko || hasDl(n));
