@@ -46,8 +46,8 @@
   /* ---------- 頁首、頁尾 ---------- */
   function renderMeta() {
     const m = S.meta;
-    $("meta").innerHTML = `法規基準日 <b>${rocDate(m.lawBaseDate)}</b><br>假日資料涵蓋到 <b>${rocDate(m.holidayCoverage.to)}</b>`;
-    $("footmeta").textContent = `資料版本 ${m.dataVersion}｜法規基準日 ${rocDate(m.lawBaseDate)}｜假日資料 ${rocDate(m.holidayCoverage.from)}～${rocDate(m.holidayCoverage.to)}（${m.holidaySource}）`;
+    $("meta").innerHTML = `條文核對到 <b>${rocDate(m.lawBaseDate)}</b>`;
+    $("footmeta").textContent = `條文核對到 ${rocDate(m.lawBaseDate)}。期限計算用的國定假日、補假只放到 ${rocDate(m.holidayCoverage.to)}，之後的工作日期限請自己數。資料版本 ${m.dataVersion}。`;
     if (m.status !== "release") {
       $("draft").hidden = false;
       $("draft").textContent = "試作版：條文尚未完成上線前核對，標「待核」的內容還沒對到原文。請勿作為正式依據。";
@@ -115,7 +115,7 @@
     const want = h ? "datetime-local" : "date";
     inp.value = ""; if (inp.type !== want) inp.type = want; // 換期限就清空：起算點名稱不同，不沿用舊日期，也不替使用者補時間
     $("startLbl").textContent = "起算日：" + r.triggerLabel + (h ? "（含時間）" : "");
-    const how = r.unit === "workDay" ? "只數上班日，國定假日不算" : r.unit === "hour" ? "即時起算，假日照算" : r.unit === "month" ? "以月計算，當天不算、從隔天開始" : "日曆日，當天不算、從隔天開始數";
+    const how = r.unit === "workDay" ? `只數上班日，週末、國定假日不算；目前只能算到 ${rocDate(S.meta.holidayCoverage.to)}` : r.unit === "hour" ? "即時起算，假日照算" : r.unit === "month" ? "以月計算，當天不算、從隔天開始" : "日曆日，當天不算、從隔天開始數";
     let info = `<b>${r.amount} ${D.UNIT[r.unit]}</b>｜${how}<br>起算點：${esc(r.triggerNote)}<br>法源：${refsText(r.lawRefs)}`;
     if (r.extension) info += `<br>可延長，以 ${r.extension.maxTimes} 次為限，每次不得逾 1 個月；延長應通知：${esc(r.extension.notify.join("、"))}`;
     info += `<br><a href="#${esc(r.nodeId)}">看 ${esc(r.nodeId)} 查核卡</a>`;
@@ -127,15 +127,15 @@
     const res = D.compute(r, $("dstart").value, st.ext, S.cal);
     if (res.status === "empty" || res.status === "needTime") { box.innerHTML = `<p class="empty">填入「${esc(r.triggerLabel)}」${res.status === "needTime" ? "和時間" : ""}，這裡會顯示到期日。</p>`; return; }
     if (res.status === "invalid") { box.innerHTML = `<p class="empty">日期格式不正確。</p>`; return; }
-    if (res.status === "outOfRange" && res.before) { box.innerHTML = `<p><b>假日資料從 ${esc(D.fmt.keyToAd(res.coverageStart))} 開始，這個期限要自己數。</b></p><p class="law">工作日期限需要完整的假日資料，超出範圍不給結果。</p>`; return; }
+    if (res.status === "outOfRange" && res.before) { box.innerHTML = `<p><b>國定假日從 ${esc(D.fmt.keyToAd(res.coverageStart))} 才開始有，這個期限要自己數。</b></p><p class="law">要知道哪幾天放假才能數工作日，所以超過這一天就不算。</p>`; return; }
     if (res.status === "outOfRange") {
-      box.innerHTML = `<p><b>假日資料只到 ${D.fmt.roc(D.toT(+res.coverageEnd.slice(0, 4), +res.coverageEnd.slice(4, 6), +res.coverageEnd.slice(6)))}（${D.fmt.keyToAd(res.coverageEnd)}），這個期限要自己數。</b></p><p class="law">工作日期限需要完整的假日資料，超出範圍不給結果。</p>`;
+      box.innerHTML = `<p><b>國定假日只放到 ${D.fmt.roc(D.toT(+res.coverageEnd.slice(0, 4), +res.coverageEnd.slice(4, 6), +res.coverageEnd.slice(6)))}（${D.fmt.keyToAd(res.coverageEnd)}），這個期限要自己數。</b></p><p class="law">要知道哪幾天放假才能數工作日，所以超過這一天就不算。</p>`;
       return;
     }
     const notes = [];
     if (r.whoseDeadline === "party") notes.push(`<span class="party">這是對方的期限</span>，學校不必在這天前做什麼；通知書上寫給對方的期限要對。`);
     const ro = res.rollover;
-    if (ro && ro.unknown) notes.push("假日資料未涵蓋，無法判斷是否可順延。");
+    if (ro && ro.unknown) notes.push("這一天之後的國定假日還沒放進來，看不出這天是不是假日、能不能順延。");
     else if (ro) {
       notes.push(`這一天是假日，依行政程序法第48條第4項可順延至 ${D.fmt.roc(ro.to)}${ro.saturday && !ro.multi ? "上午" : ""}。上面的日期是不順延的日子，較保守。`);
       if (ro.multi) notes.push("連續假日的順延請向主管機關確認。");
