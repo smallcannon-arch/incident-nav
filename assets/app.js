@@ -187,6 +187,7 @@
     for (const n of list) { let s = out[out.length - 1]; if (!s || s.name !== n.stage) out.push(s = { name: n.stage, nodes: [] }); s.nodes.push(n); }
     return out;
   }
+  const WIDE = window.matchMedia("(min-width: 1100px)");
   function drawMap() {
     const t = st.mapTrack, ko = $("keyonly").checked, mode = st.mapMode;
     pressTrack("m", t);
@@ -201,17 +202,30 @@
     const list = S.nodes[t].filter((n) => !ko || hasDl(n));
     const box = $("route");
     if (mode === "text") {
+      $("mapgrid").classList.remove("two"); $("cardpane").hidden = true;
       box.className = "textv" + LINE_CLASS[t];
       box.innerHTML = stages(list).map((s) => `<section><h3>${esc(s.name)}</h3>${s.nodes.map((n) => `<article id="t-${n.id}"><h4>${n.id} ${esc(n.title)}${hasDl(n) ? '<span class="k">法定期限</span>' : ""}</h4>${cardHTML(n)}</article>`).join("")}</section>`).join("");
     } else {
+      const wide = WIDE.matches;
+      $("mapgrid").classList.toggle("two", wide);
+      const pane = $("cardpane");
+      pane.hidden = !wide;
+      if (wide) {
+        const on = st.open && S.node[st.open] && S.node[st.open].track === t ? S.node[st.open] : null;
+        pane.className = "cardpane" + LINE_CLASS[t];
+        pane.innerHTML = on
+          ? `<h3 class="paneh" id="paneh" tabindex="-1"><span class="code">${on.id}</span> ${esc(on.title)}</h3>${cardHTML(on, "card-" + on.id)}`
+          : `<p class="empty">點左邊的站，這裡會顯示查核卡：要做的事、期限、通知誰、常見錯誤、法條。</p>`;
+      }
       box.className = "route" + LINE_CLASS[t];
-      box.innerHTML = stages(list).map((s) => `<div class="stage">${esc(s.name)}</div>` + s.nodes.map((n) => `<button type="button" class="stn${hasDl(n) ? " key" : ""}" data-c="${n.id}" aria-expanded="${st.open === n.id}" aria-controls="card-${n.id}"><span class="code">${n.id}</span><span class="nm">${esc(n.short || n.title)}<span class="vh">${hasDl(n) ? "（有法定期限）" : ""}</span></span>${n.deadlineTag ? `<span class="dl">${esc(n.deadlineTag)}</span>` : "<span></span>"}</button>${st.open === n.id ? cardHTML(n, "card-" + n.id) : ""}`).join("")).join("");
+      box.innerHTML = stages(list).map((s) => `<div class="stage">${esc(s.name)}</div>` + s.nodes.map((n) => `<button type="button" class="stn${hasDl(n) ? " key" : ""}" data-c="${n.id}" aria-expanded="${st.open === n.id}" aria-controls="card-${n.id}"><span class="code">${n.id}</span><span class="nm">${esc(n.short || n.title)}<span class="vh">${hasDl(n) ? "（有法定期限）" : ""}</span></span>${n.deadlineTag ? `<span class="dl">${esc(n.deadlineTag)}</span>` : "<span></span>"}</button>${st.open === n.id && !wide ? cardHTML(n, "card-" + n.id) : ""}`).join("")).join("");
       box.querySelectorAll(".stn").forEach((b) => b.addEventListener("click", () => {
         const id = b.dataset.c; st.open = st.open === id ? "" : id;
         drawMap(); box.querySelector(`[data-c="${id}"]`)?.focus();
+        if (WIDE.matches && st.open) $("cardpane").scrollTop = 0;
       }));
     }
-    box.querySelectorAll("[data-calc]").forEach((b) => b.addEventListener("click", () => {
+    $("mapgrid").querySelectorAll("[data-calc]").forEach((b) => b.addEventListener("click", () => {
       const r = S.dl[b.dataset.calc]; setCalcTrack(r.track, r.id); location.hash = "calc";
     }));
   }
@@ -247,6 +261,7 @@
     $("vr").addEventListener("click", () => { st.mapMode = "route"; drawMap(); });
     $("vt").addEventListener("click", () => { st.mapMode = "text"; drawMap(); });
     $("keyonly").addEventListener("change", drawMap);
+    WIDE.addEventListener("change", drawMap);
     document.querySelectorAll("[data-skip]").forEach((b) => b.addEventListener("click", () => { st.mapTrack = b.dataset.skip; st.open = ""; location.hash = "map"; }));
     setCalcTrack("gender");
     renderTriage();
