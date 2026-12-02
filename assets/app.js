@@ -279,7 +279,7 @@
     try { await load(); }
     catch (e) { $("main").insertAdjacentHTML("afterbegin", `<p class="draft">資料載入失敗，請重新整理。</p>`); return; }
     renderMeta();
-    st.mapMode = window.matchMedia("(max-width: 760px)").matches ? "text" : "route";
+    st.mapMode = "route"; // 1151202 使用者決定：手機也預設路線圖
     TRACKS.forEach((t) => $("c" + t[0]).addEventListener("click", () => setCalcTrack(t)));
     $("dsel").addEventListener("change", () => { st.ext = 0; syncCalc(); });
     $("dstart").addEventListener("input", () => { st.ext = 0; renderCalc(); });
