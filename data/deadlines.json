@@ -186,8 +186,8 @@
     "quote": "應於接獲前項調查報告後二個月內……議處，並將處理之結果……通知",
     "amount": 2,
     "unit": "month",
-    "triggerLabel": "接獲調查報告日",
-    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）",
+    "triggerLabel": "性平會議決通過調查報告日",
+    "triggerNote": "依教育部105.8.4臺教學(三)字第1050095339號函，自性平會通過調查報告之次日起算；條文寫「接獲前項調查報告後」，函釋起點較早，本站以函釋為準",
     "startDayCounted": false,
     "whoseDeadline": "school",
     "extension": null,
@@ -196,9 +196,12 @@
       {
         "lawId": "L01",
         "article": "第36條第3項"
+      },
+      {
+        "rulingId": "R05"
       }
     ],
-    "lawText": "性別平等教育法第36條第3項"
+    "lawText": "性別平等教育法第36條第3項；教育部105.8.4臺教學(三)字第1050095339號函"
   },
   {
     "id": "G13a",

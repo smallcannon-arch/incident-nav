@@ -185,17 +185,18 @@
     $("mg").setAttribute("aria-pressed", t === "gender"); $("mb").setAttribute("aria-pressed", t === "bully");
     $("vr").setAttribute("aria-pressed", mode === "route"); $("vt").setAttribute("aria-pressed", mode === "text");
     $("mapLead").textContent = t === "gender"
-      ? "性平線：行為人為學生的校園性別事件，由事件管轄學校性平會調查處理。性平線畫實線、霸凌線畫虛線；實心的站有法定期限或常見瑕疵。"
-      : "霸凌線：生對生的校園霸凌事件，由調查學校處理。霸凌線畫虛線、站是方形；實心的站有法定期限或常見瑕疵。";
+      ? "性平線：行為人為學生的校園性別事件，由事件管轄學校性平會調查處理。性平線畫實線、霸凌線畫虛線；實心的站有法定期限，可以直接算到期日。"
+      : "霸凌線：生對生的校園霸凌事件，由調查學校處理。霸凌線畫虛線、站是方形；實心的站有法定期限，可以直接算到期日。";
     $("accept").innerHTML = `<div class="accept">${acceptHTML(S.triage.acceptance[t])}</div>`;
-    const list = S.nodes[t].filter((n) => !ko || n.isKey);
+    const hasDl = (n) => n.deadlineIds && n.deadlineIds.length > 0;
+    const list = S.nodes[t].filter((n) => !ko || hasDl(n));
     const box = $("route");
     if (mode === "text") {
       box.className = "textv" + (t === "bully" ? " b" : "");
-      box.innerHTML = stages(list).map((s) => `<section><h3>${esc(s.name)}</h3>${s.nodes.map((n) => `<article id="t-${n.id}"><h4>${n.id} ${esc(n.title)}${n.isKey ? '<span class="k">期限或常見瑕疵</span>' : ""}</h4>${cardHTML(n)}</article>`).join("")}</section>`).join("");
+      box.innerHTML = stages(list).map((s) => `<section><h3>${esc(s.name)}</h3>${s.nodes.map((n) => `<article id="t-${n.id}"><h4>${n.id} ${esc(n.title)}${hasDl(n) ? '<span class="k">法定期限</span>' : ""}</h4>${cardHTML(n)}</article>`).join("")}</section>`).join("");
     } else {
       box.className = "route" + (t === "bully" ? " b" : "");
-      box.innerHTML = stages(list).map((s) => `<div class="stage">${esc(s.name)}</div>` + s.nodes.map((n) => `<button type="button" class="stn${n.isKey ? " key" : ""}" data-c="${n.id}" aria-expanded="${st.open === n.id}" aria-controls="card-${n.id}"><span class="code">${n.id}</span><span class="nm">${esc(n.short || n.title)}<span class="vh">${n.isKey ? "（有法定期限或常見瑕疵）" : ""}</span></span>${n.deadlineTag ? `<span class="dl">${esc(n.deadlineTag)}</span>` : "<span></span>"}</button>${st.open === n.id ? cardHTML(n, "card-" + n.id) : ""}`).join("")).join("");
+      box.innerHTML = stages(list).map((s) => `<div class="stage">${esc(s.name)}</div>` + s.nodes.map((n) => `<button type="button" class="stn${hasDl(n) ? " key" : ""}" data-c="${n.id}" aria-expanded="${st.open === n.id}" aria-controls="card-${n.id}"><span class="code">${n.id}</span><span class="nm">${esc(n.short || n.title)}<span class="vh">${hasDl(n) ? "（有法定期限）" : ""}</span></span>${n.deadlineTag ? `<span class="dl">${esc(n.deadlineTag)}</span>` : "<span></span>"}</button>${st.open === n.id ? cardHTML(n, "card-" + n.id) : ""}`).join("")).join("");
       box.querySelectorAll(".stn").forEach((b) => b.addEventListener("click", () => {
         const id = b.dataset.c; st.open = st.open === id ? "" : id;
         drawMap(); box.querySelector(`[data-c="${id}"]`)?.focus();
