@@ -1,9 +1,9 @@
 /* 收文登記簿：紙白底、藍黑墨水字、登記簿格線、朱色只給期限與到期戳章
-   流程路線圖：性平實線、霸凌虛線；實心站＝有法定期限或常見瑕疵
+   流程路線圖：性平藍色實線、霸凌土黃虛線、申訴青綠點線；實心站＝有法定期限
    字型只用系統字型，不連外部字型服務 */
-:root{color-scheme:light;--bg:#fbfbf8;--paper:#ffffff;--ink:#1d2738;--soft:#566175;--rule:#c9d3ca;--rule2:#e9efe9;--seal:#b8301f;--sealbg:#fbefec;--line2:#7a5a2e;--warn:#7a4b00;--warnbg:#fff6e0}
+:root{color-scheme:light;--bg:#fbfbf8;--paper:#ffffff;--ink:#1d2738;--soft:#566175;--rule:#c9d3ca;--rule2:#e9efe9;--seal:#b8301f;--sealbg:#fbefec;--line1:#2f5d9e;--line2:#7a5a2e;--line3:#2e6e5e;--warn:#7a4b00;--warnbg:#fff6e0}
 /* 支援 light-dark() 的瀏覽器才跟系統深淺色；舊版 Safari 用上面的淺色 */
-@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#16181c);--paper:light-dark(#ffffff,#1d2026);--ink:light-dark(#1d2738,#e6e8ec);--soft:light-dark(#566175,#a6adba);--rule:light-dark(#c9d3ca,#3a414d);--rule2:light-dark(#e9efe9,#262a31);--seal:light-dark(#b8301f,#ff7a63);--sealbg:light-dark(#fbefec,#2c1d1b);--line2:light-dark(#7a5a2e,#d1a76b);--warn:light-dark(#7a4b00,#f0c070);--warnbg:light-dark(#fff6e0,#2e2615)}}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#16181c);--paper:light-dark(#ffffff,#1d2026);--ink:light-dark(#1d2738,#e6e8ec);--soft:light-dark(#566175,#a6adba);--rule:light-dark(#c9d3ca,#3a414d);--rule2:light-dark(#e9efe9,#262a31);--seal:light-dark(#b8301f,#ff7a63);--sealbg:light-dark(#fbefec,#2c1d1b);--line1:light-dark(#2f5d9e,#8fb4ec);--line2:light-dark(#7a5a2e,#d1a76b);--line3:light-dark(#2e6e5e,#7cc4ae);--warn:light-dark(#7a4b00,#f0c070);--warnbg:light-dark(#fff6e0,#2e2615)}}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:12px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif;overflow-x:clip}
@@ -69,7 +69,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:10px}
 .special{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 .special th,.special td{border-bottom:1px solid var(--rule2);padding:8px 6px;text-align:left;vertical-align:top}
 .special th{font-weight:700;width:30%}
-.res{border-left:6px solid var(--ink);padding:4px 0 4px 16px}
+.res{border-left:6px solid var(--line1);padding:4px 0 4px 16px}
 .res.bully{border-left-style:dashed;border-left-color:var(--line2)}
 .res.transfer{border:2px solid var(--ink);border-left-width:6px;padding:14px 16px;background:var(--bg)}
 .res.transfer .tag{display:inline-block;font-size:13px;border:1.5px solid currentColor;border-radius:4px;padding:0 6px;margin-bottom:6px}
@@ -109,11 +109,11 @@ select,input[type=date],input[type=datetime-local]{font:inherit;font-size:16px;w
 .stage:first-child{border-top:0}
 .stn{scroll-margin-top:12px;position:relative;display:grid;grid-template-columns:4em minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;min-height:48px;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-top:1px solid var(--rule2);padding:12px 20px 12px 56px;cursor:pointer}
 .stn:hover{background:var(--bg)}
-.route::before{content:"";position:absolute;left:27px;top:0;bottom:0;border-left:4px solid var(--ink)}
+.route::before{content:"";position:absolute;left:27px;top:0;bottom:0;border-left:4px solid var(--line1)}
 .route.b::before{border-left:4px dashed var(--line2)}
-.stn::before{content:"";position:absolute;left:20px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.stn::before{content:"";position:absolute;left:20px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--paper);border:3px solid var(--line1)}
 .route.b .stn::before{border-color:var(--line2);border-radius:3px}
-.stn.key::before{background:var(--ink)}
+.stn.key::before{background:var(--line1)}
 .route.b .stn.key::before{background:var(--line2)}
 .code{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
 .nm{font-weight:600}
@@ -129,7 +129,7 @@ select,input[type=date],input[type=datetime-local]{font:inherit;font-size:16px;w
 .anchor{font-size:13px;color:var(--soft)}
 /* 文字版 */
 .textv{background:var(--paper);border:1px solid var(--rule);padding:4px 20px 20px}
-.textv h3{margin:22px 0 4px;padding-bottom:4px;border-bottom:2px solid var(--ink);font-size:19px}
+.textv h3{margin:22px 0 4px;padding-bottom:4px;border-bottom:2px solid var(--line1);font-size:19px}
 .textv.b h3{border-bottom-style:dashed;border-bottom-color:var(--line2)}
 .textv article{padding:14px 0;border-bottom:1px solid var(--rule2)}
 .textv h4 .k{font-size:13px;font-weight:700;color:var(--ink);border:1.5px solid var(--ink);border-radius:3px;padding:0 4px;margin-left:6px;vertical-align:2px}
@@ -144,8 +144,9 @@ footer b{color:var(--ink)}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tri-hint{margin:0 0 10px;padding:10px 12px;border:1px dashed var(--soft);background:var(--paper)}
 .tri-hint a{font-weight:700}
-.route.a::before{border-left:4px dotted var(--ink)}
+.route.a::before{border-left:4px dotted var(--line3)}
+.route.a .stn::before{border-color:var(--line3)}
 .route.a .stn::before{border-radius:2px;transform:rotate(45deg);width:16px;height:16px;margin-top:-8px;left:21px}
-.route.a .stn.key::before{background:var(--ink)}
-.textv.a h3{border-bottom-style:dotted}
-.res.appeal{border-left-style:dotted}
+.route.a .stn.key::before{background:var(--line3)}
+.textv.a h3{border-bottom-style:dotted;border-bottom-color:var(--line3)}
+.res.appeal{border-left-style:dotted;border-left-color:var(--line3)}
