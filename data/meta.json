@@ -1,6 +1,6 @@
 {
   "siteName": "校園性平霸凌程序導航",
-  "dataVersion": "2026.12.02-1",
+  "dataVersion": "2026.12.02-2",
   "lawBaseDate": "2026-12-02",
   "lawBaseNote": "條文對 NBLM 本機原文（由官網轉出，基準更新日 2026-12-02）；12 部法規修正日期 2026-12-02 已對官網一致",
   "holidayCoverage": {
@@ -16,11 +16,15 @@
     "org": "新竹市內湖國小總務處 江志宏",
     "email": "smallcannon@nhps.hc.edu.tw"
   },
-  "status": "draft",
+  "status": "release",
   "changelog": [
     {
       "date": "2026-12-02",
       "note": "第一版資料：性平 G01～G15、霸凌 B01～B18、期限 24 條、分流 Q1～Q7"
+    },
+    {
+      "date": "2026-12-02",
+      "note": "上線前核對完成（NBLM 原文、原函 PDF、Gemini 交叉核對、官網修正日期、教育部流程圖），改為正式版"
     }
   ]
 }
