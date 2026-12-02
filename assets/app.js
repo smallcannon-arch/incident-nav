@@ -203,7 +203,13 @@
     if (mode === "text") {
       $("mapgrid").classList.remove("two"); $("cardpane").hidden = true;
       box.className = "textv" + LINE_CLASS[t];
-      box.innerHTML = stages(list).map((s) => `<section><h3>${esc(s.name)}</h3>${s.nodes.map((n) => `<article id="t-${n.id}"><h4>${n.id} ${esc(n.title)}${hasDl(n) ? '<span class="k">法定期限</span>' : ""}</h4>${cardHTML(n)}</article>`).join("")}</section>`).join("");
+      let lastLane = "";
+      box.innerHTML = stages(list).map((s) => `<section><h3>${esc(s.name)}</h3>${s.nodes.map((n) => {
+        let pre = "";
+        if (n.lane && n.lane !== "共用" && n.lane !== lastLane) pre = `<p class="lanehd"><b>${esc(n.lane)}程序</b>${n.laneNote ? `<span>${esc(n.laneNote)}</span>` : ""}</p>`;
+        lastLane = n.lane || "";
+        return pre + `<article id="t-${n.id}"><h4>${n.id} ${esc(n.title)}${hasDl(n) ? '<span class="k">法定期限</span>' : ""}</h4>${cardHTML(n)}</article>`;
+      }).join("")}</section>`).join("");
     } else {
       const wide = WIDE.matches;
       $("mapgrid").classList.toggle("two", wide);
@@ -217,7 +223,19 @@
           : `<p class="empty">請點選左側節點以檢視查核卡。</p>`;
       }
       box.className = "route" + LINE_CLASS[t];
-      box.innerHTML = stages(list).map((s) => `<div class="stage">${esc(s.name)}</div>` + s.nodes.map((n) => `<button type="button" class="stn${hasDl(n) ? " key" : ""}" data-c="${n.id}" aria-expanded="${st.open === n.id}" aria-controls="card-${n.id}"><span class="code">${n.id}</span><span class="nm">${esc(n.short || n.title)}<span class="vh">${hasDl(n) ? "（有法定期限）" : ""}</span></span>${n.deadlineTag ? `<span class="dl">${esc(n.deadlineTag)}</span>` : "<span></span>"}</button>${st.open === n.id && !wide ? cardHTML(n, "card-" + n.id) : ""}`).join("")).join("");
+      const stn = (n) => `<button type="button" class="stn${hasDl(n) ? " key" : ""}" data-c="${n.id}" aria-expanded="${st.open === n.id}" aria-controls="card-${n.id}"><span class="code">${n.id}</span><span class="nm">${esc(n.short || n.title)}<span class="vh">${hasDl(n) ? "（有法定期限）" : ""}</span></span>${n.deadlineTag ? `<span class="dl">${esc(n.deadlineTag)}</span>` : "<span></span>"}</button>${st.open === n.id && !wide ? cardHTML(n, "card-" + n.id) : ""}`;
+      box.innerHTML = stages(list).map((s) => {
+        const head = `<div class="stage">${esc(s.name)}</div>`;
+        if (!s.nodes.some((n) => n.lane)) return head + s.nodes.map(stn).join("");
+        const shared = s.nodes.filter((n) => n.lane === "共用");
+        const laneNames = [...new Set(s.nodes.filter((n) => n.lane && n.lane !== "共用").map((n) => n.lane))];
+        const lanes = laneNames.map((ln) => {
+          const ns = s.nodes.filter((n) => n.lane === ln);
+          const note = (S.nodes[t].find((n) => n.lane === ln && n.laneNote) || {}).laneNote;
+          return `<div class="lane" role="group" aria-label="${esc(ln)}程序"><div class="lanehd"><b>${esc(ln)}程序</b>${note ? `<span>${esc(note)}</span>` : ""}</div>${ns.map(stn).join("")}</div>`;
+        }).join("");
+        return head + shared.map(stn).join("") + `<div class="forkhd">雙方自由選擇調和或調查程序（第29條第1項）</div><div class="fork">${lanes}</div>`;
+      }).join("");
       box.querySelectorAll(".stn").forEach((b) => b.addEventListener("click", () => {
         const id = b.dataset.c; st.open = st.open === id ? "" : id;
         drawMap();

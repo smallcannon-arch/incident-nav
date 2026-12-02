@@ -104,7 +104,7 @@ select,input[type=date],input[type=datetime-local]{font:inherit;font-size:16px;w
 .toggle{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:400;margin:0;min-height:44px}
 .toggle input{width:22px;height:22px}
 .accept{margin-bottom:16px}
-.route{position:relative;background:var(--paper);border:1px solid var(--rule)}
+.route{container-type:inline-size;position:relative;background:var(--paper);border:1px solid var(--rule)}
 .stage{padding:10px 20px 4px 56px;font-weight:700;color:var(--soft);font-size:14px;border-top:1px solid var(--rule)}
 .stage:first-child{border-top:0}
 .stn{scroll-margin-top:12px;position:relative;display:grid;grid-template-columns:4em minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;min-height:48px;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-top:1px solid var(--rule2);padding:12px 20px 12px 56px;cursor:pointer}
@@ -161,3 +161,19 @@ footer b{color:var(--ink)}
 .mapgrid.two .stn[aria-expanded=true]{background:var(--bg)}
 .mapgrid.two .stn[aria-expanded=true] .nm{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 }
+.forkhd{padding:8px 20px 6px 56px;font-size:14px;font-weight:700;color:var(--soft);border-top:1px dashed var(--rule)}
+.fork{display:grid;grid-template-columns:1fr;border-top:1px solid var(--rule2)}
+.lane{position:relative;min-width:0}
+.lane+.lane{border-top:2px solid var(--rule)}
+.lanehd{display:block;margin:0;padding:10px 16px 8px 56px;font-size:14px;line-height:1.5;background:var(--bg)}
+.lanehd b{display:block;font-size:15px;color:var(--ink)}
+.lanehd span{display:block;color:var(--soft);font-size:13px}
+.textv .lanehd{padding:10px 12px;margin-top:12px;border:1px solid var(--rule)}
+@container (min-width: 560px){
+.fork{grid-template-columns:1fr 1fr}
+.lane+.lane{border-top:0;border-left:1px solid var(--rule)}
+.lane+.lane::before{content:"";position:absolute;left:27px;top:0;bottom:0;border-left:4px dashed var(--line2)}
+.lane .stn{grid-template-columns:3.2em minmax(0,1fr)}
+.lane .stn .dl{grid-column:2;justify-self:start}
+}
+@media(min-width:1100px){.mapgrid.two{grid-template-columns:minmax(420px,600px) minmax(0,1fr)}}
