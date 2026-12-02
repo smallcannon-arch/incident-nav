@@ -38,7 +38,6 @@
       has: (t) => off.has(keyOf(t)),
       isOff: (t) => off.get(keyOf(t)) === true,
       isWork: (t) => off.get(keyOf(t)) === false,
-      describe: (t) => off.has(keyOf(t)),
     };
   }
 
@@ -89,6 +88,7 @@
     const p = parseDate(input);
     if (!p) return { status: "invalid" };
     const start = p.t;
+    if (cal.min && keyOf(start) < cal.min && rule.unit === "workDay") return { status: "outOfRange", before: true, start, coverageStart: cal.min, coverageEnd: cal.max };
     if (rule.unit === "hour") {
       if (!p.hasTime) return { status: "needTime" };
       return { status: "ok", unit: "hour", start, due: start + rule.amount * 36e5, rollover: null, ext: 0 };

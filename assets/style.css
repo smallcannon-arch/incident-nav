@@ -1,14 +1,16 @@
 /* 收文登記簿：紙白底、藍黑墨水字、登記簿格線、朱色只給期限與到期戳章
    流程路線圖：性平實線、霸凌虛線；實心站＝有法定期限或常見瑕疵
    字型只用系統字型，不連外部字型服務 */
-:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#16181c);--paper:light-dark(#ffffff,#1d2026);--ink:light-dark(#1d2738,#e6e8ec);--soft:light-dark(#566175,#a6adba);--rule:light-dark(#c9d3ca,#3a414d);--rule2:light-dark(#e9efe9,#262a31);--seal:light-dark(#b8301f,#ff7a63);--sealbg:light-dark(#fbefec,#2c1d1b);--line2:light-dark(#7a5a2e,#d1a76b);--warn:light-dark(#7a4b00,#f0c070);--warnbg:light-dark(#fff6e0,#2e2615)}
+:root{color-scheme:light;--bg:#fbfbf8;--paper:#ffffff;--ink:#1d2738;--soft:#566175;--rule:#c9d3ca;--rule2:#e9efe9;--seal:#b8301f;--sealbg:#fbefec;--line2:#7a5a2e;--warn:#7a4b00;--warnbg:#fff6e0}
+/* 支援 light-dark() 的瀏覽器才跟系統深淺色；舊版 Safari 用上面的淺色 */
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#16181c);--paper:light-dark(#ffffff,#1d2026);--ink:light-dark(#1d2738,#e6e8ec);--soft:light-dark(#566175,#a6adba);--rule:light-dark(#c9d3ca,#3a414d);--rule2:light-dark(#e9efe9,#262a31);--seal:light-dark(#b8301f,#ff7a63);--sealbg:light-dark(#fbefec,#2c1d1b);--line2:light-dark(#7a5a2e,#d1a76b);--warn:light-dark(#7a4b00,#f0c070);--warnbg:light-dark(#fff6e0,#2e2615)}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:12px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif;overflow-x:clip}
 ::selection{background:var(--sealbg);color:var(--seal)}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--seal);outline-offset:2px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--paper);padding:8px 12px;z-index:9}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper);padding:10px 12px;min-height:44px;z-index:9}
 .skip:focus{left:8px;top:8px}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1120px;margin:0 auto}
@@ -30,7 +32,7 @@ nav a.urgent .k{color:var(--seal)}
 nav a:hover{background:var(--bg)}
 main{padding-block:28px 40px}
 main:focus{outline:0}
-h2{font-size:26px;line-height:1.25;margin:0 0 6px}
+h2{scroll-margin-top:12px;font-size:26px;line-height:1.25;margin:0 0 6px}
 h3{font-size:18px;margin:0}
 h4{font-size:17px;margin:0}
 .lead{color:var(--soft);margin:0 0 20px}
@@ -47,7 +49,7 @@ h4{font-size:17px;margin:0}
 .btn:hover{background:var(--ink);color:var(--paper)}
 .btn.seal{border-color:var(--seal);color:var(--seal)}
 .btn.seal:hover{background:var(--seal);color:var(--paper)}
-.btn.sm{min-height:36px;padding:4px 10px;font-size:14px}
+.btn.sm{min-height:44px;padding:4px 10px;font-size:14px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn:disabled:hover{background:var(--paper);color:var(--ink)}
 .linkbtn{font:inherit;background:none;border:0;padding:6px 2px;min-height:44px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -63,7 +65,7 @@ h4{font-size:17px;margin:0}
 .opts{display:flex;flex-direction:column;gap:10px;margin:14px 0}
 .opts .btn{justify-content:flex-start;text-align:left}
 details{margin:10px 0;border-top:1px dashed var(--rule);padding-top:8px}
-summary{cursor:pointer;font-weight:600;min-height:32px}
+summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:10px}
 .special{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 .special th,.special td{border-bottom:1px solid var(--rule2);padding:8px 6px;text-align:left;vertical-align:top}
 .special th{font-weight:700;width:30%}
@@ -81,7 +83,7 @@ label,.lbl{display:block;font-weight:600;margin-bottom:6px}
 select,input[type=date],input[type=datetime-local]{font:inherit;font-size:16px;width:100%;min-height:44px;padding:9px 10px;border:1.5px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink)}
 .seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
 .field .seg{display:flex}
-.seg button{flex:1;font:inherit;min-height:42px;padding:8px 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button{flex:1;font:inherit;min-height:44px;padding:8px 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
 .seg button+button{border-left:1.5px solid var(--ink)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:700}
 .info{font-size:15px;color:var(--soft);border-top:1px dashed var(--rule);padding-top:12px}
@@ -105,7 +107,7 @@ select,input[type=date],input[type=datetime-local]{font:inherit;font-size:16px;w
 .route{position:relative;background:var(--paper);border:1px solid var(--rule)}
 .stage{padding:10px 20px 4px 56px;font-weight:700;color:var(--soft);font-size:14px;border-top:1px solid var(--rule)}
 .stage:first-child{border-top:0}
-.stn{position:relative;display:grid;grid-template-columns:4em minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;min-height:48px;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-top:1px solid var(--rule2);padding:12px 20px 12px 56px;cursor:pointer}
+.stn{scroll-margin-top:12px;position:relative;display:grid;grid-template-columns:4em minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;min-height:48px;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-top:1px solid var(--rule2);padding:12px 20px 12px 56px;cursor:pointer}
 .stn:hover{background:var(--bg)}
 .route::before{content:"";position:absolute;left:27px;top:0;bottom:0;border-left:4px solid var(--ink)}
 .route.b::before{border-left:4px dashed var(--line2)}
@@ -137,6 +139,6 @@ select,input[type=date],input[type=datetime-local]{font:inherit;font-size:16px;w
 footer{border-top:2px solid var(--ink);padding-block:18px 28px;font-size:14px;color:var(--soft)}
 footer p{margin:3px 0}
 footer b{color:var(--ink)}
-@media(max-width:760px){header{padding-block:18px 12px}nav a{padding:12px 8px;text-align:center}nav a .k{font-size:15px}nav a .d{display:none}nav .wide{display:none}.calc{grid-template-columns:1fr;gap:14px}.result{position:static;order:-1}.form,.triage{padding:16px}.field{margin-bottom:12px}.meta{text-align:left}.card{margin-left:20px}.card dl{grid-template-columns:1fr;gap:2px}.card dd{margin-bottom:10px}.stn{grid-template-columns:3.4em minmax(0,1fr)}.stn .dl{grid-column:2;justify-self:start}.special th{width:auto}.special,.special tbody,.special tr,.special th,.special td{display:block}.special tr{border-bottom:1px solid var(--rule2);padding:6px 0}.special th,.special td{border:0;padding:2px 0}.textv{padding:4px 14px 16px}}
+@media(max-width:760px){.now>ol>li{grid-template-columns:1.6em 1fr;gap:4px 8px;padding:16px 14px}header{padding-block:18px 12px}nav a{padding:12px 8px;text-align:center}nav a .k{font-size:15px}nav a .d{display:none}nav .wide{display:none}.calc{grid-template-columns:1fr;gap:14px}.result{position:static;order:-1}.form,.triage{padding:16px}.field{margin-bottom:12px}.meta{text-align:left}.card{margin-left:20px}.card dl{grid-template-columns:1fr;gap:2px}.card dd{margin-bottom:10px}.stn{grid-template-columns:3.4em minmax(0,1fr)}.stn .dl{grid-column:2;justify-self:start}.special th{width:auto}.special,.special tbody,.special tr,.special th,.special td{display:block}.special tr{border-bottom:1px solid var(--rule2);padding:6px 0}.special th,.special td{border:0;padding:2px 0}.textv{padding:4px 14px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

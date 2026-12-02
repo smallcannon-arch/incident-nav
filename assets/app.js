@@ -28,7 +28,7 @@
       const x = S.rulings[r.rulingId];
       if (!x) return "";
       const [y, m, d] = x.date.split(".").map(Number);
-      return `教育部${y}.${m}.${d}${x.docNo}${x.verified === "unverified" ? '<span class="pend" title="' + esc(x.note || "尚未核對原文") + '">待核</span>' : ""}`;
+      return `教育部${y}.${m}.${d}${esc(x.docNo)}${x.verified === "unverified" ? '<span class="pend" title="' + esc(x.note || "尚未核對原文") + '">待核</span>' : ""}`;
     }
     const l = S.laws[r.lawId];
     return l ? esc(l.name + r.article) : esc(r.article);
@@ -100,7 +100,7 @@
   const dlist = () => S.deadlines.filter((d) => d.track === st.calcTrack);
   function calcOptions(selectId) {
     const list = dlist();
-    $("dsel").innerHTML = list.map((d) => `<option value="${d.id}">${d.nodeId}｜${d.amount} ${D.UNIT[d.unit]}｜${esc(d.label)}</option>`).join("");
+    $("dsel").innerHTML = list.map((d) => `<option value="${esc(d.id)}">${esc(d.nodeId)}｜${d.amount} ${D.UNIT[d.unit]}｜${esc(d.label)}</option>`).join("");
     if (selectId && list.some((d) => d.id === selectId)) $("dsel").value = selectId;
     st.ext = 0; syncCalc();
   }
@@ -111,14 +111,14 @@
   }
   const curRule = () => S.dl[$("dsel").value] || dlist()[0];
   function syncCalc() {
-    const r = curRule(), inp = $("dstart"), h = r.unit === "hour", v = inp.value;
+    const r = curRule(), inp = $("dstart"), h = r.unit === "hour";
     const want = h ? "datetime-local" : "date";
-    if (inp.type !== want) { inp.type = want; inp.value = v ? (h ? (v.length === 10 ? v + "T08:00" : v) : v.slice(0, 10)) : ""; }
+    inp.value = ""; if (inp.type !== want) inp.type = want; // 換期限就清空：起算點名稱不同，不沿用舊日期，也不替使用者補時間
     $("startLbl").textContent = "起算日：" + r.triggerLabel + (h ? "（含時間）" : "");
     const how = r.unit === "workDay" ? "只數上班日，國定假日不算" : r.unit === "hour" ? "即時起算，假日照算" : r.unit === "month" ? "以月計算，當天不算、從隔天開始" : "日曆日，當天不算、從隔天開始數";
     let info = `<b>${r.amount} ${D.UNIT[r.unit]}</b>｜${how}<br>起算點：${esc(r.triggerNote)}<br>法源：${refsText(r.lawRefs)}`;
     if (r.extension) info += `<br>可延長，以 ${r.extension.maxTimes} 次為限，每次不得逾 1 個月；延長應通知：${esc(r.extension.notify.join("、"))}`;
-    info += `<br><a href="#${r.nodeId}">看 ${r.nodeId} 查核卡</a>`;
+    info += `<br><a href="#${esc(r.nodeId)}">看 ${esc(r.nodeId)} 查核卡</a>`;
     $("dinfo").innerHTML = info;
     renderCalc();
   }
@@ -127,6 +127,7 @@
     const res = D.compute(r, $("dstart").value, st.ext, S.cal);
     if (res.status === "empty" || res.status === "needTime") { box.innerHTML = `<p class="empty">填入「${esc(r.triggerLabel)}」${res.status === "needTime" ? "和時間" : ""}，這裡會顯示到期日。</p>`; return; }
     if (res.status === "invalid") { box.innerHTML = `<p class="empty">日期格式不正確。</p>`; return; }
+    if (res.status === "outOfRange" && res.before) { box.innerHTML = `<p><b>假日資料從 ${esc(D.fmt.keyToAd(res.coverageStart))} 開始，這個期限要自己數。</b></p><p class="law">工作日期限需要完整的假日資料，超出範圍不給結果。</p>`; return; }
     if (res.status === "outOfRange") {
       box.innerHTML = `<p><b>假日資料只到 ${D.fmt.roc(D.toT(+res.coverageEnd.slice(0, 4), +res.coverageEnd.slice(4, 6), +res.coverageEnd.slice(6)))}（${D.fmt.keyToAd(res.coverageEnd)}），這個期限要自己數。</b></p><p class="law">工作日期限需要完整的假日資料，超出範圍不給結果。</p>`;
       return;
@@ -144,7 +145,7 @@
     if (res.ext) notes.push(`已延長 ${res.ext} 次（${res.steps.map((t, i) => `第 ${i + 1} 次到 ${D.fmt.roc(t)}`).join("；")}）。每次延長應通知：${esc(r.extension.notify.join("、"))}。`);
     const tag = D.dueText(res);
     const startTxt = res.unit === "hour" ? `${D.fmt.roc(res.start)} ${D.fmt.time(res.start)}` : D.fmt.roc(res.start);
-    box.innerHTML = `<span class="stamp"><span class="t">${r.nodeId} ${esc(r.label)}｜到期</span><span class="big">${tag}</span><span class="ad">${D.fmt.ad(res.due)}${res.unit === "hour" ? " " + D.fmt.time(res.due) : ""}</span></span>
+    box.innerHTML = `<span class="stamp"><span class="t">${esc(r.nodeId)} ${esc(r.label)}｜到期</span><span class="big">${tag}</span><span class="ad">${D.fmt.ad(res.due)}${res.unit === "hour" ? " " + D.fmt.time(res.due) : ""}</span></span>
       <ul class="notes"><li>起算：${esc(r.triggerLabel)} ${startTxt}，${r.amount} ${D.UNIT[r.unit]}</li>${notes.map((n) => `<li>${n}</li>`).join("")}<li class="law">法源：${refsText(r.lawRefs)}</li></ul>
       <div class="go">${r.extension ? `<button type="button" class="btn" id="bx" ${res.ext >= r.extension.maxTimes ? "disabled" : ""}>延長一次（${res.ext}/${r.extension.maxTimes}）</button>${res.ext ? '<button type="button" class="btn sm" id="bxr">取消延長</button>' : ""}` : ""}<button type="button" class="btn seal" id="bc">複製這行</button><span class="copied" id="cpm" role="status"></span></div>`;
     const line = D.copyLine(r, res);
@@ -184,8 +185,8 @@
     $("mg").setAttribute("aria-pressed", t === "gender"); $("mb").setAttribute("aria-pressed", t === "bully");
     $("vr").setAttribute("aria-pressed", mode === "route"); $("vt").setAttribute("aria-pressed", mode === "text");
     $("mapLead").textContent = t === "gender"
-      ? "性平線：行為人為學生的校園性別事件，由事件管轄學校性平會調查處理。實線；實心站有法定期限或常見瑕疵。"
-      : "霸凌線：生對生的校園霸凌事件，由調查學校處理。虛線；實心方站有法定期限或常見瑕疵。";
+      ? "性平線：行為人為學生的校園性別事件，由事件管轄學校性平會調查處理。性平線畫實線、霸凌線畫虛線；實心的站有法定期限或常見瑕疵。"
+      : "霸凌線：生對生的校園霸凌事件，由調查學校處理。霸凌線畫虛線、站是方形；實心的站有法定期限或常見瑕疵。";
     $("accept").innerHTML = `<div class="accept">${acceptHTML(S.triage.acceptance[t])}</div>`;
     const list = S.nodes[t].filter((n) => !ko || n.isKey);
     const box = $("route");
@@ -207,7 +208,7 @@
   function setMapTrack(t) { st.mapTrack = t; st.open = ""; drawMap(); }
 
   /* ---------- 路由（網址只帶 #view 或 #節點代號） ---------- */
-  function route() {
+  function route(ev) {
     const h = (location.hash || "#now").slice(1);
     let v = h;
     if (/^[GB]\d\d$/.test(h) && S.node[h]) {
@@ -217,8 +218,11 @@
     ["now", "calc", "map", "triage"].forEach((x) => ($("v-" + x).hidden = x !== v));
     const navV = v === "triage" ? "map" : v;
     document.querySelectorAll("nav a").forEach((a) => (a.dataset.v === navV ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
-    if (/^[GB]\d\d$/.test(h)) setTimeout(() => { const e = $("card-" + h) || $("t-" + h); e?.scrollIntoView({ block: "start" }); }, 0);
-    else window.scrollTo(0, 0);
+    if (/^[GB]\d\d$/.test(h) && S.node[h]) setTimeout(() => {
+      const e = st.mapMode === "text" ? $("t-" + h)?.querySelector("h4") : document.querySelector(`#route [data-c="${h}"]`);
+      if (e) { if (e.tagName === "H4") e.tabIndex = -1; e.scrollIntoView({ block: "start" }); e.focus({ preventScroll: true }); }
+    }, 0);
+    else { window.scrollTo(0, 0); if (ev) $("h-" + v)?.focus({ preventScroll: true }); }
   }
 
   async function init() {

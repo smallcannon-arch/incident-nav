@@ -108,6 +108,13 @@ t("T16 時區不影響日期（同 T1）", () => {
   assert.strictEqual(ad(r.due), "2026-12-22");
 });
 // 補充
+t("補充 起算日早於假日資料（工作日）→ 不給結果並標明資料起日", () => {
+  const r = run("B05", "2025-06-01");
+  assert.strictEqual(r.status, "outOfRange"); assert.ok(r.before); assert.strictEqual(r.coverageStart, "20260101");
+});
+t("補充 小時制只有日期沒有時間 → needTime，不自動補時間", () => {
+  assert.strictEqual(run("G01", "2026-12-02").status, "needTime");
+});
 t("補充 每條期限規則都能算出結果（2026-12-02）", () => {
   for (const [id, rule] of Object.entries(rules)) {
     const r = run(id, rule.unit === "hour" ? "2026-12-02T09:00" : "2026-12-02");

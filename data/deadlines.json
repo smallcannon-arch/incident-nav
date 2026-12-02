@@ -8,7 +8,7 @@
     "amount": 24,
     "unit": "hour",
     "triggerLabel": "知悉時刻",
-    "triggerNote": "即時起算，假日照算（行政程序法第48條第1項）",
+    "triggerNote": "即時起算（行政程序法第48條第1項）；條文未設假日順延，假日照算",
     "startDayCounted": false,
     "whoseDeadline": "school",
     "extension": null,
@@ -93,7 +93,7 @@
         "article": "第21條第1項"
       }
     ],
-    "lawText": "性別平等教育法第32條第1項"
+    "lawText": "性別平等教育法第32條第1項；校園性別事件防治準則第21條第1項"
   },
   {
     "id": "G05a",
@@ -104,7 +104,7 @@
     "amount": 20,
     "unit": "calendarDay",
     "triggerLabel": "接獲不受理通知日",
-    "triggerNote": "接獲通知日之次日為第 1 日",
+    "triggerNote": "接獲不受理通知日之次日為第 1 日；於學校應通知之期限內未收到通知者亦得申復（性別平等教育法第32條第4項），此時起算點請向主管機關確認",
     "startDayCounted": false,
     "whoseDeadline": "party",
     "extension": null,
@@ -119,7 +119,7 @@
         "article": "第21條第2項"
       }
     ],
-    "lawText": "性別平等教育法第32條第4項"
+    "lawText": "性別平等教育法第32條第4項；校園性別事件防治準則第21條第2項"
   },
   {
     "id": "G05b",
@@ -224,7 +224,7 @@
         "article": "第32條第3項"
       }
     ],
-    "lawText": "性別平等教育法第37條第1項"
+    "lawText": "性別平等教育法第37條第1項；校園性別事件防治準則第32條第3項"
   },
   {
     "id": "G13b",
@@ -301,7 +301,7 @@
     "amount": 24,
     "unit": "hour",
     "triggerLabel": "知悉時刻",
-    "triggerNote": "即時起算，假日照算（行政程序法第48條第1項）",
+    "triggerNote": "即時起算（行政程序法第48條第1項）；條文未設假日順延，假日照算",
     "startDayCounted": false,
     "whoseDeadline": "school",
     "extension": null,
