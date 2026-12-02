@@ -49,24 +49,24 @@ t("T6 G07 2個月 發文2026-12-31（起算日為月之始日）→ 2027-02-28",
   assert.strictEqual(ad(r.due), "2027-02-28");
   assert.strictEqual(ad(r.rollover.to), "2027-03-02"); assert.ok(r.rollover.multi);
 });
-t("T7 B12 2個月＋延長兩次 第一次會議2027-01-15", () => {
-  const r0 = run("B12", "2027-01-15", 0);
+t("T7 B09 2個月＋延長兩次 第一次會議2027-01-15", () => {
+  const r0 = run("B09", "2027-01-15", 0);
   assert.strictEqual(ad(r0.due), "2027-03-15"); assert.strictEqual(wk(r0.due), "一");
-  const r1 = run("B12", "2027-01-15", 1);
+  const r1 = run("B09", "2027-01-15", 1);
   assert.strictEqual(ad(r1.due), "2027-04-15"); assert.strictEqual(wk(r1.due), "四");
-  const r2 = run("B12", "2027-01-15", 2);
+  const r2 = run("B09", "2027-01-15", 2);
   assert.strictEqual(ad(r2.due), "2027-05-15"); assert.strictEqual(wk(r2.due), "六");
   assert.strictEqual(ad(r2.rollover.to), "2027-05-17"); assert.ok(r2.rollover.saturday); assert.ok(!r2.rollover.multi);
-  const r3 = run("B12", "2027-01-15", 3); // 第三次按延長鈕無效
+  const r3 = run("B09", "2027-01-15", 3); // 第三次按延長鈕無效
   assert.strictEqual(r3.ext, 2); assert.strictEqual(ad(r3.due), "2027-05-15");
 });
 t("T8 B16 30日（次日起）收受2027-01-29 → 2027-02-28（日），可順延至03-02", () => {
   const r = run("B16", "2027-01-29");
   assert.strictEqual(ad(r.due), "2027-02-28"); assert.strictEqual(ad(r.rollover.to), "2027-03-02");
 });
-t("T9 B09 1個月 2027-01-30 與 2027-01-31 → 皆 2027-02-28", () => {
+t("T9 B10 1個月 2027-01-30 與 2027-01-31 → 皆 2027-02-28", () => {
   for (const s of ["2027-01-30", "2027-01-31"]) {
-    const r = run("B09", s);
+    const r = run("B10", s);
     assert.strictEqual(ad(r.due), "2027-02-28", s); assert.strictEqual(ad(r.rollover.to), "2027-03-02", s);
   }
 });

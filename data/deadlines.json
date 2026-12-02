@@ -409,72 +409,6 @@
     "id": "B09",
     "nodeId": "B09",
     "track": "bully",
-    "label": "調和期間（逾期轉調查）",
-    "quote": "召開第一次調和會議之日起一個月，調和仍未成立",
-    "amount": 1,
-    "unit": "month",
-    "triggerLabel": "第一次調和會議之日",
-    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）。條文寫「之日起」，本站從寬認定，自隔日起算；如主管機關採即日起算，期限會早一天",
-    "startDayCounted": false,
-    "whoseDeadline": "school",
-    "extension": null,
-    "holidayRollover": "showNote",
-    "lawRefs": [
-      {
-        "lawId": "L04",
-        "article": "第32條第3款"
-      }
-    ],
-    "lawText": "校園霸凌防制準則第32條第3款"
-  },
-  {
-    "id": "B10a",
-    "nodeId": "B10",
-    "track": "bully",
-    "label": "完成調和報告",
-    "quote": "於調和成立之日起七個工作日內，應完成調和報告",
-    "amount": 7,
-    "unit": "workDay",
-    "triggerLabel": "調和成立之日",
-    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）。條文寫「之日起」，本站從寬認定，自隔日起算；如主管機關採即日起算，期限會早一天",
-    "startDayCounted": false,
-    "whoseDeadline": "school",
-    "extension": null,
-    "holidayRollover": "none",
-    "lawRefs": [
-      {
-        "lawId": "L04",
-        "article": "第34條第1項"
-      }
-    ],
-    "lawText": "校園霸凌防制準則第34條第1項"
-  },
-  {
-    "id": "B10b",
-    "nodeId": "B10",
-    "track": "bully",
-    "label": "調和後終局實體處理",
-    "quote": "應於決議之日起十五個工作日內，作成……終局實體處理",
-    "amount": 15,
-    "unit": "workDay",
-    "triggerLabel": "防制委員會決議之日",
-    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）。條文寫「之日起」，本站從寬認定，自隔日起算；如主管機關採即日起算，期限會早一天",
-    "startDayCounted": false,
-    "whoseDeadline": "school",
-    "extension": null,
-    "holidayRollover": "none",
-    "lawRefs": [
-      {
-        "lawId": "L04",
-        "article": "第35條第1項"
-      }
-    ],
-    "lawText": "校園霸凌防制準則第35條第1項"
-  },
-  {
-    "id": "B12",
-    "nodeId": "B12",
-    "track": "bully",
     "label": "完成調和或調查報告",
     "quote": "應於召開第一次調和或調查會議之日起二個月內，完成調和或調查報告",
     "amount": 2,
@@ -499,6 +433,72 @@
       }
     ],
     "lawText": "校園霸凌防制準則第43條第1項"
+  },
+  {
+    "id": "B10",
+    "nodeId": "B10",
+    "track": "bully",
+    "label": "調和期間（逾期轉調查）",
+    "quote": "召開第一次調和會議之日起一個月，調和仍未成立",
+    "amount": 1,
+    "unit": "month",
+    "triggerLabel": "第一次調和會議之日",
+    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）。條文寫「之日起」，本站從寬認定，自隔日起算；如主管機關採即日起算，期限會早一天",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L04",
+        "article": "第32條第3款"
+      }
+    ],
+    "lawText": "校園霸凌防制準則第32條第3款"
+  },
+  {
+    "id": "B11a",
+    "nodeId": "B11",
+    "track": "bully",
+    "label": "完成調和報告",
+    "quote": "於調和成立之日起七個工作日內，應完成調和報告",
+    "amount": 7,
+    "unit": "workDay",
+    "triggerLabel": "調和成立之日",
+    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）。條文寫「之日起」，本站從寬認定，自隔日起算；如主管機關採即日起算，期限會早一天",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "none",
+    "lawRefs": [
+      {
+        "lawId": "L04",
+        "article": "第34條第1項"
+      }
+    ],
+    "lawText": "校園霸凌防制準則第34條第1項"
+  },
+  {
+    "id": "B11b",
+    "nodeId": "B11",
+    "track": "bully",
+    "label": "調和後終局實體處理",
+    "quote": "應於決議之日起十五個工作日內，作成……終局實體處理",
+    "amount": 15,
+    "unit": "workDay",
+    "triggerLabel": "防制委員會決議之日",
+    "triggerNote": "始日不計，從次日起算（行政程序法第48條第2項）。條文寫「之日起」，本站從寬認定，自隔日起算；如主管機關採即日起算，期限會早一天",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "none",
+    "lawRefs": [
+      {
+        "lawId": "L04",
+        "article": "第35條第1項"
+      }
+    ],
+    "lawText": "校園霸凌防制準則第35條第1項"
   },
   {
     "id": "B14",
