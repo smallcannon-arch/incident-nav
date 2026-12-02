@@ -9,7 +9,8 @@
     "sourceUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0080067",
     "articleUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0080067&flno={n}",
     "nblmFile": "01_性別事件\\性別平等教育法_20230816.md",
-    "verifiedOn": "2026-12-02"
+    "verifiedOn": "2026-12-02",
+    "officialCheckedOn": "2026-12-02"
   },
   {
     "id": "L02",
@@ -21,7 +22,8 @@
     "sourceUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0080068",
     "articleUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0080068&flno={n}",
     "nblmFile": "01_性別事件\\性別平等教育法施行細則_20240215.md",
-    "verifiedOn": "2026-12-02"
+    "verifiedOn": "2026-12-02",
+    "officialCheckedOn": "2026-12-02"
   },
   {
     "id": "L03",
@@ -33,7 +35,8 @@
     "sourceUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0080069",
     "articleUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0080069&flno={n}",
     "nblmFile": "01_性別事件\\校園性別事件防治準則_20240306.md",
-    "verifiedOn": "2026-12-02"
+    "verifiedOn": "2026-12-02",
+    "officialCheckedOn": "2026-12-02"
   },
   {
     "id": "L04",
@@ -45,7 +48,8 @@
     "sourceUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0020081",
     "articleUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0020081&flno={n}",
     "nblmFile": "02_霸凌事件\\校園霸凌防制準則_20240417.md",
-    "verifiedOn": "2026-12-02"
+    "verifiedOn": "2026-12-02",
+    "officialCheckedOn": "2026-12-02"
   },
   {
     "id": "L05",
@@ -57,7 +61,8 @@
     "sourceUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030055",
     "articleUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030055&flno={n}",
     "nblmFile": "03_教師解聘與輔導管教\\行政程序法_20210120.md",
-    "verifiedOn": "2026-12-02"
+    "verifiedOn": "2026-12-02",
+    "officialCheckedOn": "2026-12-02"
   },
   {
     "id": "L06",
@@ -69,7 +74,8 @@
     "sourceUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0060087",
     "articleUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0060087&flno={n}",
     "nblmFile": "03_教師解聘與輔導管教\\高級中等以下學校教師解聘不續聘停聘或資遣辦法_20261007.md",
-    "verifiedOn": "2026-12-02"
+    "verifiedOn": "2026-12-02",
+    "officialCheckedOn": "2026-12-02"
   },
   {
     "id": "L07",
@@ -81,7 +87,8 @@
     "sourceUrl": "https://edu.law.moe.gov.tw/LawContent.aspx?id=GL002270",
     "articleUrl": "",
     "nblmFile": "03_教師解聘與輔導管教\\國民小學及國民中學校長不適任事實調查處理辦法_20240510.md",
-    "verifiedOn": "2026-12-02"
+    "verifiedOn": "2026-12-02",
+    "officialCheckedOn": "2026-12-02"
   },
   {
     "id": "L08",
@@ -93,7 +100,8 @@
     "sourceUrl": "https://edu.law.moe.gov.tw/LawContent.aspx?id=FL028684",
     "articleUrl": "",
     "nblmFile": "01_性別事件\\校園安全及災害事件通報作業要點_20231130.md",
-    "verifiedOn": "2026-12-02"
+    "verifiedOn": "2026-12-02",
+    "officialCheckedOn": "2026-12-02"
   },
   {
     "id": "L09",
@@ -105,7 +113,8 @@
     "sourceUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050001",
     "articleUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050001&flno={n}",
     "nblmFile": "01_性別事件\\兒童及少年福利與權益保障法_20210120.md",
-    "verifiedOn": "2026-12-02"
+    "verifiedOn": "2026-12-02",
+    "officialCheckedOn": "2026-12-02"
   },
   {
     "id": "L10",
@@ -117,7 +126,8 @@
     "sourceUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0080079",
     "articleUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080079&flno={n}",
     "nblmFile": "01_性別事件\\性侵害犯罪防治法_20230215.md",
-    "verifiedOn": "2026-12-02"
+    "verifiedOn": "2026-12-02",
+    "officialCheckedOn": "2026-12-02"
   },
   {
     "id": "L11",
@@ -129,7 +139,8 @@
     "sourceUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050023",
     "articleUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050023&flno={n}",
     "nblmFile": "01_性別事件\\兒童及少年性剝削防制條例_20240807.md",
-    "verifiedOn": "2026-12-02"
+    "verifiedOn": "2026-12-02",
+    "officialCheckedOn": "2026-12-02"
   },
   {
     "id": "L12",
@@ -141,6 +152,7 @@
     "sourceUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0020040",
     "articleUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0020040&flno={n}",
     "nblmFile": "03_教師解聘與輔導管教\\教師法_20260513.md",
-    "verifiedOn": "2026-12-02"
+    "verifiedOn": "2026-12-02",
+    "officialCheckedOn": "2026-12-02"
   }
 ]

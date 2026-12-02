@@ -2,11 +2,25 @@
   "siteName": "校園性平霸凌程序導航",
   "dataVersion": "2026.12.02-1",
   "lawBaseDate": "2026-12-02",
-  "lawBaseNote": "條文對 NBLM 本機原文（基準更新日 2026-12-02）；官網原文比對尚未完成",
-  "holidayCoverage": { "from": "2026-01-01", "to": "2027-12-31" },
-  "holidayYears": [2026, 2027],
+  "lawBaseNote": "條文對 NBLM 本機原文（由官網轉出，基準更新日 2026-12-02）；12 部法規修正日期 2026-12-02 已對官網一致",
+  "holidayCoverage": {
+    "from": "2026-01-01",
+    "to": "2027-12-31"
+  },
+  "holidayYears": [
+    2026,
+    2027
+  ],
   "holidaySource": "ruyut/TaiwanCalendar（2026-12-02 複製進本 repo）",
-  "contact": { "org": "新竹市內湖國小總務處 江志宏", "email": "smallcannon@nhps.hc.edu.tw" },
+  "contact": {
+    "org": "新竹市內湖國小總務處 江志宏",
+    "email": "smallcannon@nhps.hc.edu.tw"
+  },
   "status": "draft",
-  "changelog": [ { "date": "2026-12-02", "note": "第一版資料：性平 G01～G15、霸凌 B01～B18、期限 24 條、分流 Q1～Q7" } ]
+  "changelog": [
+    {
+      "date": "2026-12-02",
+      "note": "第一版資料：性平 G01～G15、霸凌 B01～B18、期限 24 條、分流 Q1～Q7"
+    }
+  ]
 }
