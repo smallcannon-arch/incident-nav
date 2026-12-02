@@ -1,4 +1,4 @@
-/* 校園性平霸凌承辦手冊：畫面程式
+/* 校園事件承辦手冊：畫面程式
    隱私：不寫任何瀏覽器儲存、不把輸入放進網址、只讀本站自己的 JSON。 */
 (function () {
   "use strict";
@@ -91,7 +91,8 @@
   function resultHTML(r) {
     const cls = r.type === "transfer" ? "res transfer" : "res" + (r.track === "bully" ? " bully" : r.track === "appeal" ? " appeal" : "");
     let h = `<div class="${cls}">`;
-    if (r.type === "transfer") h += `<span class="tag">轉出：本站不展開後續流程</span>`;
+    if (r.type === "transfer" && r.track !== "appeal") h += `<span class="tag">轉出：本站不展開後續流程</span>`;
+    if (r.type === "transfer" && r.track === "appeal") h += `<span class="tag">注意</span>`;
     h += `<h3 id="rh" tabindex="-1">${esc(r.title)}</h3><ul>${r.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul><p class="law">依據：${refsText(r.refs)}</p>`;
     if (r.type === "transfer" && r.track !== "appeal") h += `<p class="foot24">${esc(S.triage.transferFootnote)}（<a href="#${r.track === "gender" ? "G01" : "B01"}">${r.track === "gender" ? "G01" : "B01"} 知悉與 24 小時通報</a>）</p>`;
     if (r.links && r.links.length) h += `<p>相關節點：${r.links.map((id) => `<a href="#${id}">${id} ${esc(S.node[id]?.short || "")}</a>`).join("、")}</p>`;
@@ -124,7 +125,7 @@
     $("startLbl").textContent = "起算日：" + r.triggerLabel + (h ? "（含時間）" : "");
     const how = r.unit === "workDay" ? `只數上班日，週末、國定假日不算；目前只能算到 ${rocDate(S.meta.holidayCoverage.to)}` : r.unit === "hour" ? "即時起算，假日照算" : r.unit === "month" ? "以月計算，當天不算、從隔天開始" : "日曆日，當天不算、從隔天開始數";
     let info = `<b>${r.amount} ${D.UNIT[r.unit]}</b>｜${how}<br>起算點：${esc(r.triggerNote)}<br>法源：${refsText(r.lawRefs)}`;
-    if (r.extension) info += `<br>可延長，以 ${r.extension.maxTimes} 次為限，每次不得逾 ${r.extension.eachAmount} ${D.UNIT[r.extension.eachUnit]}；延長應通知：${esc(r.extension.notify.join("、"))}`;
+    if (r.extension) info += r.extension.totalOnly ? `<br>可延長，延長期間合計不得逾 ${r.extension.eachAmount} ${D.UNIT[r.extension.eachUnit]}；延長應通知：${esc(r.extension.notify.join("、"))}` : `<br>可延長，以 ${r.extension.maxTimes} 次為限，每次不得逾 ${r.extension.eachAmount} ${D.UNIT[r.extension.eachUnit]}；延長應通知：${esc(r.extension.notify.join("、"))}`;
     info += `<br><a href="#${esc(r.nodeId)}">看 ${esc(r.nodeId)} 查核卡</a>`;
     $("dinfo").innerHTML = info;
     renderCalc();
@@ -154,13 +155,13 @@
     const startTxt = res.unit === "hour" ? `${D.fmt.roc(res.start)} ${D.fmt.time(res.start)}` : D.fmt.roc(res.start);
     box.innerHTML = `<span class="stamp"><span class="t">${esc(r.nodeId)} ${esc(r.label)}｜到期</span><span class="big">${tag}</span><span class="ad">${D.fmt.ad(res.due)}${res.unit === "hour" ? " " + D.fmt.time(res.due) : ""}</span></span>
       <ul class="notes"><li>起算：${esc(r.triggerLabel)} ${startTxt}，${r.amount} ${D.UNIT[r.unit]}</li>${notes.map((n) => `<li>${n}</li>`).join("")}<li class="law">法源：${refsText(r.lawRefs)}</li></ul>
-      <div class="go">${r.extension ? `<button type="button" class="btn" id="bx" ${res.ext >= r.extension.maxTimes ? "disabled" : ""}>延長一次（${res.ext}/${r.extension.maxTimes}）</button>${res.ext ? '<button type="button" class="btn sm" id="bxr">取消延長</button>' : ""}` : ""}<button type="button" class="btn seal" id="bc">複製這行</button><span class="copied" id="cpm" role="status"></span></div>`;
+      <div class="go">${r.extension ? `<button type="button" class="btn" id="bx" ${res.ext >= r.extension.maxTimes ? "disabled" : ""}>${r.extension.totalOnly ? `延長到上限（+${r.extension.eachAmount} 日）` : `延長一次（${res.ext}/${r.extension.maxTimes}）`}</button>${res.ext ? '<button type="button" class="btn sm" id="bxr">取消延長</button>' : ""}` : ""}<button type="button" class="btn seal" id="bc">複製這行</button><span class="copied" id="cpm" role="status"></span></div>`;
     const line = D.copyLine(r, res);
     $("bc").addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(line); $("cpm").textContent = "已複製"; }
       catch (e) { $("cpm").innerHTML = `無法自動複製，請手動選取：<output class="copybox">${esc(line)}</output>`; }
     });
-    $("bx")?.addEventListener("click", () => { if (st.ext < r.extension.maxTimes) { st.ext++; renderCalc(); $("bx")?.focus(); } });
+    $("bx")?.addEventListener("click", () => { if (st.ext < r.extension.maxTimes) { st.ext++; renderCalc(); const b = $("bx"); (b && !b.disabled ? b : $("bxr"))?.focus(); } });
     $("bxr")?.addEventListener("click", () => { st.ext = 0; renderCalc(); });
   }
 
@@ -170,7 +171,7 @@
     const rows = [];
     rows.push(["要做的事", `<ul>${n.todo.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`]);
     let dl = esc(n.deadlineText || "無法定天數");
-    if (n.deadlineIds && n.deadlineIds.length) dl += ` ${n.deadlineIds.map((id) => `<button type="button" class="btn seal sm" data-calc="${id}">算 ${S.dl[id] ? esc(S.dl[id].label) : id}</button>`).join(" ")}`;
+    if (n.deadlineIds && n.deadlineIds.length) dl += ` ${n.deadlineIds.map((id) => `<button type="button" class="btn seal sm" data-calc="${esc(id)}">算 ${S.dl[id] ? esc(S.dl[id].label) : esc(id)}</button>`).join(" ")}`;
     rows.push(["期限", dl]);
     if (n.notify && n.notify.length) rows.push(["通知誰", `<ul>${n.notify.map((x) => `<li>${esc(x.who)}${x.written ? "；<b>書面</b>" : "；條文只寫「通知」"}${x.mustInclude && x.mustInclude.length ? `（應載明：${esc(x.mustInclude.join("、"))}）` : ""}</li>`).join("")}</ul>`]);
     if (n.confidentiality && n.confidentiality.length) rows.push(["保密迴避", `<ul>${n.confidentiality.map((c) => `<li>${esc(c.text)}<span class="law">（${refsText(c.refs)}）</span></li>`).join("")}</ul>`]);
@@ -214,20 +215,29 @@
         const on = st.open && S.node[st.open] && S.node[st.open].track === t ? S.node[st.open] : null;
         pane.className = "cardpane" + LINE_CLASS[t];
         pane.innerHTML = on
-          ? `<h3 class="paneh" id="paneh" tabindex="-1"><span class="code">${on.id}</span> ${esc(on.title)}</h3>${cardHTML(on, "card-" + on.id)}`
+          ? `<h3 class="paneh" id="paneh" tabindex="-1"><span class="code">${esc(on.id)}</span> ${esc(on.title)}</h3>${cardHTML(on, "card-" + on.id)}`
           : `<p class="empty">點左邊的站，這裡會顯示查核卡：要做的事、期限、通知誰、常見錯誤、法條。</p>`;
       }
       box.className = "route" + LINE_CLASS[t];
       box.innerHTML = stages(list).map((s) => `<div class="stage">${esc(s.name)}</div>` + s.nodes.map((n) => `<button type="button" class="stn${hasDl(n) ? " key" : ""}" data-c="${n.id}" aria-expanded="${st.open === n.id}" aria-controls="card-${n.id}"><span class="code">${n.id}</span><span class="nm">${esc(n.short || n.title)}<span class="vh">${hasDl(n) ? "（有法定期限）" : ""}</span></span>${n.deadlineTag ? `<span class="dl">${esc(n.deadlineTag)}</span>` : "<span></span>"}</button>${st.open === n.id && !wide ? cardHTML(n, "card-" + n.id) : ""}`).join("")).join("");
       box.querySelectorAll(".stn").forEach((b) => b.addEventListener("click", () => {
         const id = b.dataset.c; st.open = st.open === id ? "" : id;
-        drawMap(); box.querySelector(`[data-c="${id}"]`)?.focus();
-        if (WIDE.matches && st.open) $("cardpane").scrollTop = 0;
+        drawMap();
+        if (!(st.open && showPane())) box.querySelector(`[data-c="${id}"]`)?.focus();
       }));
     }
     $("mapgrid").querySelectorAll("[data-calc]").forEach((b) => b.addEventListener("click", () => {
       const r = S.dl[b.dataset.calc]; setCalcTrack(r.track, r.id); location.hash = "calc";
     }));
+  }
+  function showPane() {
+    const pane = $("cardpane");
+    if (!WIDE.matches || pane.hidden || !$("paneh")) return false;
+    pane.scrollTop = 0;
+    const top = pane.getBoundingClientRect().top;
+    if (top < 12) window.scrollBy(0, top - 12);
+    $("paneh").focus({ preventScroll: true });
+    return true;
   }
   function setMapTrack(t) { st.mapTrack = t; st.open = ""; drawMap(); }
 
@@ -244,7 +254,7 @@
     document.querySelectorAll("nav a").forEach((a) => (a.dataset.v === navV ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
     if (NODE_RE.test(h) && S.node[h]) setTimeout(() => {
       const e = st.mapMode === "text" ? $("t-" + h)?.querySelector("h4") : document.querySelector(`#route [data-c="${h}"]`);
-      if (e) { if (e.tagName === "H4") e.tabIndex = -1; e.scrollIntoView({ block: "start" }); e.focus({ preventScroll: true }); }
+      if (e) { if (e.tagName === "H4") e.tabIndex = -1; e.scrollIntoView({ block: "start" }); if (!showPane()) e.focus({ preventScroll: true }); }
     }, 0);
     else { window.scrollTo(0, 0); if (ev) $("h-" + v)?.focus({ preventScroll: true }); }
   }

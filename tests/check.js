@@ -42,7 +42,7 @@ for (const n of Object.values(nodes)) {
   (n.deadlineIds || []).forEach((d) => { if (!dl[d]) E(`${n.id} 未知期限 ${d}`); else if (dl[d].nodeId !== n.id && !(d === "G11" && n.id === "G12")) E(`${n.id} 期限 ${d} 的 nodeId 是 ${dl[d].nodeId}`); /* G11、G12 共用同一個 2 個月（規格書 5.2） */ });
   (n.next || []).forEach((x) => { if (!nodes[x]) E(`${n.id} next 指向不存在的 ${x}`); });
   (n.rulings || []).forEach((x) => { if (!rulings[x]) E(`${n.id} 未知函 ${x}`); });
-  (n.forms || []).forEach((x, i) => { if (!x || !x.name || !x.url || !x.source) E(`${n.id}.forms[${i}] 要有 name、url、source`); });
+  (n.forms || []).forEach((x, i) => { if (!x || !x.name || !x.url || !x.source) E(`${n.id}.forms[${i}] 要有 name、url、source`); if (x && x.url && !/^https:\/\//.test(x.url)) E(`${n.id}.forms[${i}] 網址要 https 開頭`); });
   (n.notify || []).forEach((x, i) => { if (typeof x.written !== "boolean") E(`${n.id}.notify[${i}] written 要是 true/false`); });
 }
 for (const d of dls) { if (!nodes[d.nodeId]) E(`期限 ${d.id} 指向不存在節點 ${d.nodeId}`); d.lawRefs.forEach((r) => chkRef(r, `期限 ${d.id}`)); if (!nodes[d.nodeId]?.deadlineIds?.includes(d.id)) E(`期限 ${d.id} 沒有被節點 ${d.nodeId} 引用`); }
