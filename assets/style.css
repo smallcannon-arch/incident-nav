@@ -4,7 +4,7 @@
 :root{color-scheme:light;--bg:#fbfbf8;--paper:#ffffff;--ink:#1d2738;--soft:#566175;--rule:#c9d3ca;--rule2:#e9efe9;--seal:#b8301f;--sealbg:#fbefec;--line2:#7a5a2e;--warn:#7a4b00;--warnbg:#fff6e0}
 /* 支援 light-dark() 的瀏覽器才跟系統深淺色；舊版 Safari 用上面的淺色 */
 @supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#16181c);--paper:light-dark(#ffffff,#1d2026);--ink:light-dark(#1d2738,#e6e8ec);--soft:light-dark(#566175,#a6adba);--rule:light-dark(#c9d3ca,#3a414d);--rule2:light-dark(#e9efe9,#262a31);--seal:light-dark(#b8301f,#ff7a63);--sealbg:light-dark(#fbefec,#2c1d1b);--line2:light-dark(#7a5a2e,#d1a76b);--warn:light-dark(#7a4b00,#f0c070);--warnbg:light-dark(#fff6e0,#2e2615)}}
-*{box-sizing:border-box;min-width:0}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:12px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif;overflow-x:clip}
 ::selection{background:var(--sealbg);color:var(--seal)}
