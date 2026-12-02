@@ -231,10 +231,10 @@
         const laneNames = [...new Set(s.nodes.filter((n) => n.lane && n.lane !== "共用").map((n) => n.lane))];
         const lanes = laneNames.map((ln) => {
           const ns = s.nodes.filter((n) => n.lane === ln);
-          const note = (S.nodes[t].find((n) => n.lane === ln && n.laneNote) || {}).laneNote;
-          return `<div class="lane" role="group" aria-label="${esc(ln)}程序"><div class="lanehd"><b>${esc(ln)}程序</b>${note ? `<span>${esc(note)}</span>` : ""}</div>${ns.map(stn).join("")}</div>`;
+          return `<div class="lane" role="group" aria-label="${esc(ln)}程序"><div class="lanehd"><b>${esc(ln)}程序</b></div>${ns.map(stn).join("")}</div>`;
         }).join("");
-        return head + shared.map(stn).join("") + `<div class="forkhd">雙方自由選擇調和或調查程序（第29條第1項）</div><div class="fork">${lanes}</div>`;
+        const notes = laneNames.map((ln) => (S.nodes[t].find((n) => n.lane === ln && n.laneNote) || {}).laneNote).filter(Boolean);
+        return head + shared.map(stn).join("") + `<div class="forkhd">雙方自由選擇調和或調查程序，擇一進行（第29條第1項）</div><div class="fork">${lanes}</div>${notes.length ? `<ul class="forknote">${notes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`;
       }).join("");
       box.querySelectorAll(".stn").forEach((b) => b.addEventListener("click", () => {
         const id = b.dataset.c; st.open = st.open === id ? "" : id;

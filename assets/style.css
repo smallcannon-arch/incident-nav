@@ -161,19 +161,18 @@ footer b{color:var(--ink)}
 .mapgrid.two .stn[aria-expanded=true]{background:var(--bg)}
 .mapgrid.two .stn[aria-expanded=true] .nm{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 }
-.forkhd{padding:8px 20px 6px 56px;font-size:14px;font-weight:700;color:var(--soft);border-top:1px dashed var(--rule)}
-.fork{display:grid;grid-template-columns:1fr;border-top:1px solid var(--rule2)}
+.forkhd{padding:8px 16px 6px 56px;font-size:14px;font-weight:700;color:var(--soft)}
+.fork{position:relative;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2)}
 .lane{position:relative;min-width:0}
-.lane+.lane{border-top:2px solid var(--rule)}
-.lanehd{display:block;margin:0;padding:10px 16px 8px 56px;font-size:14px;line-height:1.5;background:var(--bg)}
-.lanehd b{display:block;font-size:15px;color:var(--ink)}
-.lanehd span{display:block;color:var(--soft);font-size:13px}
-.textv .lanehd{padding:10px 12px;margin-top:12px;border:1px solid var(--rule)}
-@container (min-width: 560px){
-.fork{grid-template-columns:1fr 1fr}
-.lane+.lane{border-top:0;border-left:1px solid var(--rule)}
+.lane+.lane{border-left:1px solid var(--rule)}
 .lane+.lane::before{content:"";position:absolute;left:27px;top:0;bottom:0;border-left:4px dashed var(--line2)}
-.lane .stn{grid-template-columns:3.2em minmax(0,1fr)}
-.lane .stn .dl{grid-column:2;justify-self:start}
-}
+.lanehd{margin:0;padding:10px 8px 6px 48px;font-size:15px}
+.lanehd b{color:var(--ink)}
+.route .lane .stn{grid-template-columns:minmax(0,1fr);gap:2px;padding:10px 8px 10px 48px}
+.lane .stn .code{font-size:13px}
+.route .lane .stn .dl{grid-column:1;justify-self:start}
+.forknote{margin:0;padding:8px 16px 10px 56px;list-style:none;font-size:13px;color:var(--soft)}
+.forknote li+li{margin-top:4px}
+.textv .lanehd{padding:10px 12px;margin-top:12px;border:1px solid var(--rule)}
+.textv .lanehd span{display:block;color:var(--soft);font-size:13px}
 @media(min-width:1100px){.mapgrid.two{grid-template-columns:minmax(420px,600px) minmax(0,1fr)}}
