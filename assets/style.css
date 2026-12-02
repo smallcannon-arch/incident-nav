@@ -144,3 +144,8 @@ footer b{color:var(--ink)}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tri-hint{margin:0 0 10px;padding:10px 12px;border:1px dashed var(--soft);background:var(--paper)}
 .tri-hint a{font-weight:700}
+.route.a::before{border-left:4px dotted var(--ink)}
+.route.a .stn::before{border-radius:2px;transform:rotate(45deg);width:16px;height:16px;margin-top:-8px;left:21px}
+.route.a .stn.key::before{background:var(--ink)}
+.textv.a h3{border-bottom-style:dotted}
+.res.appeal{border-left-style:dotted}

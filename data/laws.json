@@ -154,5 +154,57 @@
     "nblmFile": "03_教師解聘與輔導管教\\教師法_20260513.md",
     "verifiedOn": "2026-12-02",
     "officialCheckedOn": "2026-12-02"
+  },
+  {
+    "id": "L13",
+    "name": "國民教育法",
+    "shortName": "國民教育法",
+    "amendedDate": "112.06.21",
+    "effectiveNote": "",
+    "pcode": "H0070001",
+    "sourceUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0070001",
+    "articleUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0070001&flno={n}",
+    "nblmFile": "03_教師解聘與輔導管教\\國民教育法_20230621.md",
+    "verifiedOn": "2026-12-02",
+    "officialCheckedOn": "2026-12-02"
+  },
+  {
+    "id": "L14",
+    "name": "高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法",
+    "shortName": "申訴辦法",
+    "amendedDate": "112.12.18",
+    "effectiveNote": "",
+    "pcode": "GL001254",
+    "sourceUrl": "https://edu.law.moe.gov.tw/LawContent.aspx?id=GL001254",
+    "articleUrl": "",
+    "nblmFile": "03_教師解聘與輔導管教\\高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法_20231218.md",
+    "verifiedOn": "2026-12-02",
+    "officialCheckedOn": "2026-12-02"
+  },
+  {
+    "id": "L15",
+    "name": "訴願法",
+    "shortName": "訴願法",
+    "amendedDate": "101.06.27",
+    "effectiveNote": "",
+    "pcode": "A0030020",
+    "sourceUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030020",
+    "articleUrl": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030020&flno={n}",
+    "nblmFile": "03_教師解聘與輔導管教\\訴願法_20120627.md",
+    "verifiedOn": "2026-12-02",
+    "officialCheckedOn": "2026-12-02"
+  },
+  {
+    "id": "L16",
+    "name": "國民小學及國民中學學生獎懲準則",
+    "shortName": "獎懲準則",
+    "amendedDate": "113.04.30",
+    "effectiveNote": "",
+    "pcode": "GL002265",
+    "sourceUrl": "https://edu.law.moe.gov.tw/LawContent.aspx?id=GL002265",
+    "articleUrl": "",
+    "nblmFile": "03_教師解聘與輔導管教\\國民小學及國民中學學生獎懲準則_20240430.md",
+    "verifiedOn": "2026-12-02",
+    "officialCheckedOn": "2026-12-02"
   }
 ]

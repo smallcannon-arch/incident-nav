@@ -11,16 +11,18 @@ const laws = Object.fromEntries(J("data/laws.json").map((l) => [l.id, l]));
 const rulings = Object.fromEntries(J("data/rulings.json").map((r) => [r.id, r]));
 const dls = J("data/deadlines.json");
 const dl = Object.fromEntries(dls.map((d) => [d.id, d]));
-const ng = J("data/nodes-gender.json"), nb = J("data/nodes-bully.json");
-const nodes = Object.fromEntries([...ng, ...nb].map((n) => [n.id, n]));
+const ng = J("data/nodes-gender.json"), nb = J("data/nodes-bully.json"), na = J("data/nodes-appeal.json");
+const nodes = Object.fromEntries([...ng, ...nb, ...na].map((n) => [n.id, n]));
 const triage = J("data/triage.json");
 const meta = J("data/meta.json");
 
 // 1. 節點齊全
 const want = [...Array(15)].map((_, i) => "G" + String(i + 1).padStart(2, "0")).concat([...Array(18)].map((_, i) => "B" + String(i + 1).padStart(2, "0")));
 for (const id of want) if (!nodes[id]) E(`缺節點 ${id}`);
-if (ng.length + nb.length !== 33) E(`節點數 ${ng.length + nb.length}，應為 33`);
-if (dls.length !== 24) E(`期限規則 ${dls.length} 條，應為 24`);
+if (ng.length + nb.length !== 33) E(`性平＋霸凌節點數 ${ng.length + nb.length}，應為 33`);
+if (na.length < 8) E(`申訴節點只有 ${na.length} 個`);
+if (dls.filter((d) => d.track !== "appeal").length !== 24) E(`性平＋霸凌期限規則應為 24 條`);
+if (!dls.some((d) => d.track === "appeal")) E("沒有申訴期限");
 
 // 2. 參照完整
 function chkRef(r, where) {
@@ -32,7 +34,7 @@ function chkRef(r, where) {
 const req = ["id", "track", "order", "stage", "title", "short", "todo", "deadlineText", "deadlineIds", "legal", "notify", "confidentiality", "pitfalls", "askLine", "isKey", "next"];
 for (const n of Object.values(nodes)) {
   for (const k of req) if (n[k] === undefined) E(`${n.id} 缺欄位 ${k}`);
-  if (n.track !== (n.id[0] === "G" ? "gender" : "bully")) E(`${n.id} track 錯`);
+  if (n.track !== ({ G: "gender", B: "bully", A: "appeal" })[n.id[0]]) E(`${n.id} track 錯`);
   if (!n.legal || !n.legal.length) E(`${n.id} 沒有法條`);
   (n.legal || []).forEach((l, i) => { chkRef(l, `${n.id}.legal[${i}]`); if (!l.summary) E(`${n.id}.legal[${i}] 沒有摘要`); if (!["nblm", "official", "unverified"].includes(l.verified)) E(`${n.id}.legal[${i}] verified 值不對`); if (l.verified === "unverified") W(`待核條文：${n.id} ${laws[l.lawId]?.name}${l.article}`); });
   (n.pitfalls || []).forEach((p, i) => { if (!p.refs || !p.refs.length) E(`${n.id}.pitfalls[${i}] 沒有法源（不得上線）`); (p.refs || []).forEach((r) => chkRef(r, `${n.id}.pitfalls[${i}]`)); });
@@ -64,6 +66,7 @@ function termCheck(label, obj, banned) {
 }
 ng.forEach((n) => termCheck(n.id, n, BULLY_ONLY));
 nb.forEach((n) => termCheck(n.id, n, GENDER_ONLY));
+na.forEach((n) => termCheck(n.id, n, ["調查小組", "處理小組", "防治準則", "防制準則"]));
 dls.forEach((d) => termCheck("期限 " + d.id, d, d.track === "gender" ? BULLY_ONLY : GENDER_ONLY));
 // 節點引用法規全名也要檢查（畫面上會顯示）
 ng.forEach((n) => n.legal.concat(...n.pitfalls.map((p) => p.refs), ...n.confidentiality.map((c) => c.refs)).forEach((r) => r.lawId && termCheck(n.id + " 引用法規名", laws[r.lawId].name, ["校園霸凌防制準則"])));

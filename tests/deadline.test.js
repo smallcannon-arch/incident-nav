@@ -108,6 +108,14 @@ t("T16 時區不影響日期（同 T1）", () => {
   assert.strictEqual(ad(r.due), "2026-12-22");
 });
 // 補充
+t("申訴 A08a 15 日＋延長一次 10 日（日曆日延長）", () => {
+  const r0 = run("A08a", "2027-03-01", 0); assert.strictEqual(ad(r0.due), "2027-03-16");
+  const r1 = run("A08a", "2027-03-01", 1); assert.strictEqual(ad(r1.due), "2027-03-26");
+  assert.strictEqual(run("A08a", "2027-03-01", 2).ext, 1);
+});
+t("申訴 A01a 40 日（次日起）收受 2026-12-02 → 2027-01-11", () => {
+  assert.strictEqual(ad(run("A01a", "2026-12-02").due), "2027-01-11");
+});
 t("補充 起算日早於假日資料（工作日）→ 不給結果並標明資料起日", () => {
   const r = run("B05", "2025-06-01");
   assert.strictEqual(r.status, "outOfRange"); assert.ok(r.before); assert.strictEqual(r.coverageStart, "20260101");

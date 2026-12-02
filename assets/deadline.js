@@ -111,7 +111,7 @@
     const used = Math.max(0, Math.min(ext || 0, maxExt));
     const steps = [];
     for (let i = 0; i < used; i++) {
-      due = addMonths(due, rule.extension.eachAmount);
+      due = rule.extension.eachUnit === "calendarDay" ? due + rule.extension.eachAmount * DAY : addMonths(due, rule.extension.eachAmount);
       steps.push(due);
     }
     const ro = rule.holidayRollover === "showNote" ? rollover(due, cal) : null;
@@ -127,7 +127,7 @@
   };
 
   const UNIT = { hour: "小時", calendarDay: "日", workDay: "個工作日", month: "個月" };
-  const TRACK = { gender: "性平", bully: "霸凌" };
+  const TRACK = { gender: "性平", bully: "霸凌", appeal: "申訴" };
 
   function dueText(res) {
     return res.unit === "hour" ? `${fmt.roc(res.due)} ${fmt.time(res.due)}` : fmt.roc(res.due);

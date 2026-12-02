@@ -47,7 +47,7 @@
   <h2 id="h-triage" tabindex="-1">分流</h2>
   <p class="lead">一次一題，選完就知道走哪一條流程。答案不會存下來，重新整理就清空。</p>
   <div id="triage" class="triage"></div>
-  <p class="skipline">已經知道了：<button type="button" class="linkbtn" data-skip="gender">直接看性平流程</button>　<button type="button" class="linkbtn" data-skip="bully">直接看霸凌流程</button></p>
+  <p class="skipline">已經知道了：<button type="button" class="linkbtn" data-skip="gender">直接看性平流程</button>　<button type="button" class="linkbtn" data-skip="bully">直接看霸凌流程</button>　<button type="button" class="linkbtn" data-skip="appeal">直接看申訴流程</button></p>
 </section>
 
 <section id="v-calc" aria-labelledby="h-calc" hidden>
@@ -55,7 +55,7 @@
   <p class="lead">選流程和期限，填起算日。日期只在這個畫面計算，不會存下來，也不會送出去。</p>
   <div class="calc">
     <div class="form">
-      <div class="field"><span class="lbl" id="lineLbl">流程</span><div class="seg" role="group" aria-labelledby="lineLbl"><button type="button" id="cg" aria-pressed="true">性平</button><button type="button" id="cb" aria-pressed="false">霸凌</button></div></div>
+      <div class="field"><span class="lbl" id="lineLbl">流程</span><div class="seg" role="group" aria-labelledby="lineLbl"><button type="button" id="cg" aria-pressed="true">性平</button><button type="button" id="cb" aria-pressed="false">霸凌</button><button type="button" id="ca" aria-pressed="false">申訴</button></div></div>
       <div class="field"><label for="dsel">期限</label><select id="dsel"></select></div>
       <div class="field"><label for="dstart" id="startLbl">起算日</label><input id="dstart" type="date" autocomplete="off"></div>
       <div class="info" id="dinfo"></div>
@@ -66,10 +66,10 @@
 
 <section id="v-map" aria-labelledby="h-map" hidden>
   <h2 id="h-map" tabindex="-1">看流程</h2>
-  <p class="tri-hint">不確定該走性平還是霸凌，或行為人是教職員工？<a href="#triage">先回答幾題分流</a></p>
+  <p class="tri-hint">不確定該走哪一條，或行為人是教職員工？<a href="#triage">先回答幾題分流</a></p>
   <p class="lead" id="mapLead"></p>
   <div class="tabs">
-    <div class="seg" role="group" aria-label="流程"><button type="button" id="mg" aria-pressed="true">性平</button><button type="button" id="mb" aria-pressed="false">霸凌</button></div>
+    <div class="seg" role="group" aria-label="流程"><button type="button" id="mg" aria-pressed="true">性平</button><button type="button" id="mb" aria-pressed="false">霸凌</button><button type="button" id="ma" aria-pressed="false">申訴</button></div>
     <div class="seg" role="group" aria-label="呈現方式"><button type="button" id="vr" aria-pressed="true">路線圖</button><button type="button" id="vt" aria-pressed="false">文字版</button></div>
     <label class="toggle"><input type="checkbox" id="keyonly"> 只看有法定期限的站</label>
   </div>

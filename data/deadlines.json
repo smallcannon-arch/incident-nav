@@ -565,5 +565,308 @@
       }
     ],
     "lawText": "校園霸凌防制準則第49條"
+  },
+  {
+    "id": "A01a",
+    "nodeId": "A01",
+    "track": "appeal",
+    "label": "國中小提起申訴（對方期限）",
+    "quote": "收受或知悉懲處、其他措施或決議之次日起四十日內",
+    "amount": 40,
+    "unit": "calendarDay",
+    "triggerLabel": "收受或知悉原措施日",
+    "triggerNote": "收受或知悉之次日為第 1 日；以學校收受申訴書之日期為準",
+    "startDayCounted": false,
+    "whoseDeadline": "party",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L13",
+        "article": "第45條第3項"
+      },
+      {
+        "lawId": "L14",
+        "article": "第55條第2項"
+      }
+    ],
+    "lawText": "國民教育法第45條第3項；高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法第55條第2項"
+  },
+  {
+    "id": "A01b",
+    "nodeId": "A01",
+    "track": "appeal",
+    "label": "高級中等學校提起申訴（對方期限）",
+    "quote": "應於收受或知悉原措施之次日起三十日內",
+    "amount": 30,
+    "unit": "calendarDay",
+    "triggerLabel": "收受或知悉原措施日",
+    "triggerNote": "收受或知悉之次日為第 1 日；以學校收受申訴書之日期為準",
+    "startDayCounted": false,
+    "whoseDeadline": "party",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L14",
+        "article": "第5條第1項"
+      },
+      {
+        "lawId": "L14",
+        "article": "第5條第2項"
+      }
+    ],
+    "lawText": "高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法第5條第1項；高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法第5條第2項"
+  },
+  {
+    "id": "A01c",
+    "nodeId": "A01",
+    "track": "appeal",
+    "label": "不作為申訴：法令未定作為期間時",
+    "quote": "其期間自學校受理申請之日起為二個月",
+    "amount": 2,
+    "unit": "month",
+    "triggerLabel": "學校受理申請日",
+    "triggerNote": "條文寫「自學校受理申請之日起」；本站從寬，始日不計，自次日起算。法令另定應作為期間者，依該期間",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L14",
+        "article": "第55條第3項"
+      },
+      {
+        "lawId": "L14",
+        "article": "第4條第2項"
+      }
+    ],
+    "lawText": "高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法第55條第3項；高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法第4條第2項"
+  },
+  {
+    "id": "A02a",
+    "nodeId": "A02",
+    "track": "appeal",
+    "label": "申訴書補正（對方期限）",
+    "quote": "應通知申訴人於七日內補正",
+    "amount": 7,
+    "unit": "calendarDay",
+    "triggerLabel": "補正通知送達日",
+    "triggerNote": "條文未明定起算點；本站以補正通知送達之次日起算。補正期間自評議期間內扣除",
+    "startDayCounted": false,
+    "whoseDeadline": "party",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L14",
+        "article": "第6條第3項"
+      }
+    ],
+    "lawText": "高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法第6條第3項"
+  },
+  {
+    "id": "A04a",
+    "nodeId": "A04",
+    "track": "appeal",
+    "label": "逾期申訴的回復申請（對方期限）",
+    "quote": "於其原因消滅後二十日內，以書面申請",
+    "amount": 20,
+    "unit": "calendarDay",
+    "triggerLabel": "不可抗力等原因消滅日",
+    "triggerNote": "原因消滅之次日為第 1 日；應以書面申請並提出具體證明",
+    "startDayCounted": false,
+    "whoseDeadline": "party",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L14",
+        "article": "第19條第3款"
+      }
+    ],
+    "lawText": "高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法第19條第3款"
+  },
+  {
+    "id": "A08a",
+    "nodeId": "A08",
+    "track": "appeal",
+    "label": "「調查小組」完成調查報告",
+    "quote": "應於組成後十五日內完成調查報告",
+    "amount": 15,
+    "unit": "calendarDay",
+    "triggerLabel": "「調查小組」組成日",
+    "triggerNote": "組成之次日為第 1 日；條文只限延長期間合計不得逾十日，沒有限制次數，本站以延長到上限 10 日顯示最晚的日期",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": {
+      "maxTimes": 1,
+      "eachAmount": 10,
+      "eachUnit": "calendarDay",
+      "notify": [
+        "申訴人"
+      ]
+    },
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L14",
+        "article": "第15條第1項"
+      }
+    ],
+    "lawText": "高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法第15條第1項"
+  },
+  {
+    "id": "A10a",
+    "nodeId": "A10",
+    "track": "appeal",
+    "label": "作成評議決定",
+    "quote": "應於收受申訴書之次日起三十日內為之",
+    "amount": 30,
+    "unit": "calendarDay",
+    "triggerLabel": "收受申訴書日",
+    "triggerNote": "收受之次日為第 1 日；補正期間應自評議期間內扣除（第6條第3項），本站不自動扣除，請自行加回補正日數",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L14",
+        "article": "第23條第1項"
+      },
+      {
+        "lawId": "L14",
+        "article": "第6條第3項"
+      }
+    ],
+    "lawText": "高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法第23條第1項；高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法第6條第3項"
+  },
+  {
+    "id": "A11a",
+    "nodeId": "A11",
+    "track": "appeal",
+    "label": "作成評議決定書",
+    "quote": "應於評議決定之次日起十日內，作成評議決定書",
+    "amount": 10,
+    "unit": "calendarDay",
+    "triggerLabel": "評議決定日",
+    "triggerNote": "評議決定之次日為第 1 日",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L14",
+        "article": "第23條第1項"
+      }
+    ],
+    "lawText": "高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法第23條第1項"
+  },
+  {
+    "id": "A14a",
+    "nodeId": "A14",
+    "track": "appeal",
+    "label": "國中小提起再申訴（對方期限）",
+    "quote": "再申訴應於申訴評議書達到之次日起四十日內以書面為之",
+    "amount": 40,
+    "unit": "calendarDay",
+    "triggerLabel": "申訴評議書達到日",
+    "triggerNote": "達到之次日為第 1 日；以直轄市、縣（市）主管機關收受再申訴書之日期為準",
+    "startDayCounted": false,
+    "whoseDeadline": "party",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L13",
+        "article": "第45條第3項"
+      },
+      {
+        "lawId": "L14",
+        "article": "第56條第2項"
+      }
+    ],
+    "lawText": "國民教育法第45條第3項；高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法第56條第2項"
+  },
+  {
+    "id": "A14b",
+    "nodeId": "A14",
+    "track": "appeal",
+    "label": "高級中等學校提起再申訴（對方期限）",
+    "quote": "應於評議決定書達到之次日起三十日內以書面為之",
+    "amount": 30,
+    "unit": "calendarDay",
+    "triggerLabel": "評議決定書達到日",
+    "triggerNote": "達到之次日為第 1 日；以學校主管機關收受再申訴書之日期為準",
+    "startDayCounted": false,
+    "whoseDeadline": "party",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L14",
+        "article": "第31條第1項"
+      },
+      {
+        "lawId": "L14",
+        "article": "第31條第2項"
+      }
+    ],
+    "lawText": "高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法第31條第1項；高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法第31條第2項"
+  },
+  {
+    "id": "A14c",
+    "nodeId": "A14",
+    "track": "appeal",
+    "label": "學校提出再申訴說明書",
+    "quote": "應自前項書面通知達到之次日起二十日內，擬具說明書",
+    "amount": 20,
+    "unit": "calendarDay",
+    "triggerLabel": "再申評會書面通知達到日",
+    "triggerNote": "達到之次日為第 1 日；再申訴人經通知補正者，再申評會通知期間自補正之次日起算（第33條第4項）",
+    "startDayCounted": false,
+    "whoseDeadline": "school",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L14",
+        "article": "第33條第2項"
+      },
+      {
+        "lawId": "L14",
+        "article": "第59條第2項"
+      }
+    ],
+    "lawText": "高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法第33條第2項；高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法第59條第2項"
+  },
+  {
+    "id": "A16a",
+    "nodeId": "A16",
+    "track": "appeal",
+    "label": "提起行政訴訟（對方期限）",
+    "quote": "送達之次日起二個月內向行政法院提起行政訴訟",
+    "amount": 2,
+    "unit": "month",
+    "triggerLabel": "再申訴評議決定書送達日",
+    "triggerNote": "送達之次日起算；限原措施性質屬行政處分者",
+    "startDayCounted": false,
+    "whoseDeadline": "party",
+    "extension": null,
+    "holidayRollover": "showNote",
+    "lawRefs": [
+      {
+        "lawId": "L14",
+        "article": "第48條第3項"
+      },
+      {
+        "lawId": "L13",
+        "article": "第46條第4項"
+      }
+    ],
+    "lawText": "高級中等以下學校學生申訴及再申訴評議委員會組織及運作辦法第48條第3項；國民教育法第46條第4項"
   }
 ]

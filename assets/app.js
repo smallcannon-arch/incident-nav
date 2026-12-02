@@ -10,16 +10,23 @@
 
   async function load() {
     const get = (p) => fetch(p, { cache: "no-cache", credentials: "omit" }).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
-    const [meta, laws, rulings, deadlines, triage, ng, nb] = await Promise.all(
-      ["data/meta.json", "data/laws.json", "data/rulings.json", "data/deadlines.json", "data/triage.json", "data/nodes-gender.json", "data/nodes-bully.json"].map(get));
+    const [meta, laws, rulings, deadlines, triage, ng, nb, na] = await Promise.all(
+      ["data/meta.json", "data/laws.json", "data/rulings.json", "data/deadlines.json", "data/triage.json", "data/nodes-gender.json", "data/nodes-bully.json", "data/nodes-appeal.json"].map(get));
     const hol = await Promise.all(meta.holidayYears.map((y) => get(`data/holidays/${y}.json`)));
-    Object.assign(S, { meta, deadlines, triage, nodes: { gender: ng, bully: nb } });
+    Object.assign(S, { meta, deadlines, triage, nodes: { gender: ng, bully: nb, appeal: na } });
     S.laws = Object.fromEntries(laws.map((l) => [l.id, l]));
     S.rulings = Object.fromEntries(rulings.map((r) => [r.id, r]));
     S.dl = Object.fromEntries(deadlines.map((d) => [d.id, d]));
-    S.node = Object.fromEntries([...ng, ...nb].map((n) => [n.id, n]));
+    S.node = Object.fromEntries([...ng, ...nb, ...na].map((n) => [n.id, n]));
     S.cal = D.buildCalendar(hol);
   }
+
+  /* ---------- 共用：三條線 ---------- */
+  const TRACKS = ["gender", "bully", "appeal"];
+  const TRACK_OF = { G: "gender", B: "bully", A: "appeal" };
+  const LINE_CLASS = { gender: "", bully: " b", appeal: " a" };
+  const NODE_RE = /^[GBA]\d\d$/;
+  const pressTrack = (prefix, t) => TRACKS.forEach((x) => $(prefix + x[0])?.setAttribute("aria-pressed", x === t));
 
   /* ---------- 共用：條文與函 ---------- */
   const rocDate = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${y - 1911}年${m}月${d}日`; };
@@ -82,11 +89,11 @@
     return `<details><summary>特殊情形（${list.length} 種）</summary><table class="special"><tbody>${list.map((s) => `<tr><th scope="row">${esc(s.situation)}</th><td>${esc(s.rule)}<br><span class="law">${refsText(s.refs)}</span></td></tr>`).join("")}</tbody></table></details>`;
   }
   function resultHTML(r) {
-    const cls = r.type === "transfer" ? "res transfer" : "res" + (r.track === "bully" ? " bully" : "");
+    const cls = r.type === "transfer" ? "res transfer" : "res" + (r.track === "bully" ? " bully" : r.track === "appeal" ? " appeal" : "");
     let h = `<div class="${cls}">`;
     if (r.type === "transfer") h += `<span class="tag">轉出：本站不展開後續流程</span>`;
     h += `<h3 id="rh" tabindex="-1">${esc(r.title)}</h3><ul>${r.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul><p class="law">依據：${refsText(r.refs)}</p>`;
-    if (r.type === "transfer") h += `<p class="foot24">${esc(S.triage.transferFootnote)}（<a href="#${r.track === "gender" ? "G01" : "B01"}">${r.track === "gender" ? "G01" : "B01"} 知悉與 24 小時通報</a>）</p>`;
+    if (r.type === "transfer" && r.track !== "appeal") h += `<p class="foot24">${esc(S.triage.transferFootnote)}（<a href="#${r.track === "gender" ? "G01" : "B01"}">${r.track === "gender" ? "G01" : "B01"} 知悉與 24 小時通報</a>）</p>`;
     if (r.links && r.links.length) h += `<p>相關節點：${r.links.map((id) => `<a href="#${id}">${id} ${esc(S.node[id]?.short || "")}</a>`).join("、")}</p>`;
     if (r.go) h += `<div class="go"><a class="btn seal" href="#${r.go}">前往 ${r.go} ${esc(S.node[r.go]?.short || "")}</a></div>`;
     if (r.track && r.type === "track") { const a = S.triage.acceptance[r.track]; h += acceptHTML(a); }
@@ -106,7 +113,7 @@
   }
   function setCalcTrack(t, selectId) {
     st.calcTrack = t;
-    $("cg").setAttribute("aria-pressed", t === "gender"); $("cb").setAttribute("aria-pressed", t === "bully");
+    pressTrack("c", t);
     calcOptions(selectId);
   }
   const curRule = () => S.dl[$("dsel").value] || dlist()[0];
@@ -117,7 +124,7 @@
     $("startLbl").textContent = "起算日：" + r.triggerLabel + (h ? "（含時間）" : "");
     const how = r.unit === "workDay" ? `只數上班日，週末、國定假日不算；目前只能算到 ${rocDate(S.meta.holidayCoverage.to)}` : r.unit === "hour" ? "即時起算，假日照算" : r.unit === "month" ? "以月計算，當天不算、從隔天開始" : "日曆日，當天不算、從隔天開始數";
     let info = `<b>${r.amount} ${D.UNIT[r.unit]}</b>｜${how}<br>起算點：${esc(r.triggerNote)}<br>法源：${refsText(r.lawRefs)}`;
-    if (r.extension) info += `<br>可延長，以 ${r.extension.maxTimes} 次為限，每次不得逾 1 個月；延長應通知：${esc(r.extension.notify.join("、"))}`;
+    if (r.extension) info += `<br>可延長，以 ${r.extension.maxTimes} 次為限，每次不得逾 ${r.extension.eachAmount} ${D.UNIT[r.extension.eachUnit]}；延長應通知：${esc(r.extension.notify.join("、"))}`;
     info += `<br><a href="#${esc(r.nodeId)}">看 ${esc(r.nodeId)} 查核卡</a>`;
     $("dinfo").innerHTML = info;
     renderCalc();
@@ -158,7 +165,7 @@
   }
 
   /* ---------- 流程地圖、查核卡、文字版 ---------- */
-  const TRACKNAME = { gender: "性平", bully: "霸凌" };
+  
   function cardHTML(n, idAttr) {
     const rows = [];
     rows.push(["要做的事", `<ul>${n.todo.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`]);
@@ -182,20 +189,22 @@
   }
   function drawMap() {
     const t = st.mapTrack, ko = $("keyonly").checked, mode = st.mapMode;
-    $("mg").setAttribute("aria-pressed", t === "gender"); $("mb").setAttribute("aria-pressed", t === "bully");
+    pressTrack("m", t);
     $("vr").setAttribute("aria-pressed", mode === "route"); $("vt").setAttribute("aria-pressed", mode === "text");
-    $("mapLead").textContent = t === "gender"
-      ? "行為人是學生的校園性別事件，由事件管轄學校的性平會調查處理。實心的站有法定期限，點開可以算到期日。"
-      : "學生對學生的校園霸凌事件，由調查學校處理。實心的站有法定期限，點開可以算到期日。";
-    $("accept").innerHTML = `<div class="accept">${acceptHTML(S.triage.acceptance[t])}</div>`;
+    $("mapLead").textContent = {
+      gender: "行為人是學生的校園性別事件，由事件管轄學校的性平會調查處理。實心的站有法定期限，點開可以算到期日。",
+      bully: "學生對學生的校園霸凌事件，由調查學校處理。實心的站有法定期限，點開可以算到期日。",
+      appeal: "學生或家長不服學校的懲處、措施或決議，向學校申評會提出申訴，不服再向主管機關再申訴。實心的站有法定期限，點開可以算到期日。",
+    }[t];
+    $("accept").innerHTML = S.triage.acceptance[t] ? `<div class="accept">${acceptHTML(S.triage.acceptance[t])}</div>` : "";
     const hasDl = (n) => n.deadlineIds && n.deadlineIds.length > 0;
     const list = S.nodes[t].filter((n) => !ko || hasDl(n));
     const box = $("route");
     if (mode === "text") {
-      box.className = "textv" + (t === "bully" ? " b" : "");
+      box.className = "textv" + LINE_CLASS[t];
       box.innerHTML = stages(list).map((s) => `<section><h3>${esc(s.name)}</h3>${s.nodes.map((n) => `<article id="t-${n.id}"><h4>${n.id} ${esc(n.title)}${hasDl(n) ? '<span class="k">法定期限</span>' : ""}</h4>${cardHTML(n)}</article>`).join("")}</section>`).join("");
     } else {
-      box.className = "route" + (t === "bully" ? " b" : "");
+      box.className = "route" + LINE_CLASS[t];
       box.innerHTML = stages(list).map((s) => `<div class="stage">${esc(s.name)}</div>` + s.nodes.map((n) => `<button type="button" class="stn${hasDl(n) ? " key" : ""}" data-c="${n.id}" aria-expanded="${st.open === n.id}" aria-controls="card-${n.id}"><span class="code">${n.id}</span><span class="nm">${esc(n.short || n.title)}<span class="vh">${hasDl(n) ? "（有法定期限）" : ""}</span></span>${n.deadlineTag ? `<span class="dl">${esc(n.deadlineTag)}</span>` : "<span></span>"}</button>${st.open === n.id ? cardHTML(n, "card-" + n.id) : ""}`).join("")).join("");
       box.querySelectorAll(".stn").forEach((b) => b.addEventListener("click", () => {
         const id = b.dataset.c; st.open = st.open === id ? "" : id;
@@ -212,14 +221,14 @@
   function route(ev) {
     const h = (location.hash || "#now").slice(1);
     let v = h;
-    if (/^[GB]\d\d$/.test(h) && S.node[h]) {
-      v = "map"; st.mapTrack = h[0] === "G" ? "gender" : "bully"; st.open = h; drawMap();
+    if (NODE_RE.test(h) && S.node[h]) {
+      v = "map"; st.mapTrack = TRACK_OF[h[0]]; st.open = h; drawMap();
     } else if (h === "map") drawMap();
     if (!["now", "calc", "map", "triage"].includes(v)) v = "now";
     ["now", "calc", "map", "triage"].forEach((x) => ($("v-" + x).hidden = x !== v));
     const navV = v === "triage" ? "map" : v;
     document.querySelectorAll("nav a").forEach((a) => (a.dataset.v === navV ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
-    if (/^[GB]\d\d$/.test(h) && S.node[h]) setTimeout(() => {
+    if (NODE_RE.test(h) && S.node[h]) setTimeout(() => {
       const e = st.mapMode === "text" ? $("t-" + h)?.querySelector("h4") : document.querySelector(`#route [data-c="${h}"]`);
       if (e) { if (e.tagName === "H4") e.tabIndex = -1; e.scrollIntoView({ block: "start" }); e.focus({ preventScroll: true }); }
     }, 0);
@@ -231,12 +240,10 @@
     catch (e) { $("main").insertAdjacentHTML("afterbegin", `<p class="draft">資料載入失敗，請重新整理。</p>`); return; }
     renderMeta();
     st.mapMode = window.matchMedia("(max-width: 760px)").matches ? "text" : "route";
-    $("cg").addEventListener("click", () => setCalcTrack("gender"));
-    $("cb").addEventListener("click", () => setCalcTrack("bully"));
+    TRACKS.forEach((t) => $("c" + t[0]).addEventListener("click", () => setCalcTrack(t)));
     $("dsel").addEventListener("change", () => { st.ext = 0; syncCalc(); });
     $("dstart").addEventListener("input", () => { st.ext = 0; renderCalc(); });
-    $("mg").addEventListener("click", () => setMapTrack("gender"));
-    $("mb").addEventListener("click", () => setMapTrack("bully"));
+    TRACKS.forEach((t) => $("m" + t[0]).addEventListener("click", () => setMapTrack(t)));
     $("vr").addEventListener("click", () => { st.mapMode = "route"; drawMap(); });
     $("vt").addEventListener("click", () => { st.mapMode = "text"; drawMap(); });
     $("keyonly").addEventListener("change", drawMap);
