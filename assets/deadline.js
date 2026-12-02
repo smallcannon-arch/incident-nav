@@ -140,8 +140,8 @@
     if (res.ext) s += `（延長 ${res.ext} 次）`;
     s += `，到期日 ${dueText(res)}`;
     const ro = res.rollover;
-    if (ro && ro.to) s += `；依行政程序法第48條第4項可順延至 ${fmt.roc(ro.to)}${ro.saturday && !ro.multi ? "上午" : ""}${ro.multi ? "（連續假日請向主管機關確認）" : ""}`;
-    if (ro && ro.unknown) s += "；這天之後的國定假日尚未收錄，看不出能不能順延";
+    if (ro && ro.to) s += `；依行政程序法第48條第4項得順延至 ${fmt.roc(ro.to)}${ro.saturday && !ro.multi ? "上午" : ""}${ro.multi ? "（連續假日請向主管機關確認）" : ""}`;
+    if (ro && ro.unknown) s += "；本日以後之假日資料尚未收錄，無法判斷是否得順延";
     s += `（${rule.lawText}）`;
     return s;
   }

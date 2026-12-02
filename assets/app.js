@@ -53,7 +53,7 @@
   /* ---------- 頁首、頁尾 ---------- */
   function renderMeta() {
     const m = S.meta;
-    $("meta").innerHTML = `條文核對到 <b>${rocDate(m.lawBaseDate)}</b>`;
+    $("meta").innerHTML = `法規資料更新日期：<b>${rocDate(m.lawBaseDate)}</b>`;
     $("footmeta").textContent = `資料版本 ${m.dataVersion}`;
     if (m.status !== "release") {
       $("draft").hidden = false;
@@ -91,7 +91,7 @@
   function resultHTML(r) {
     const cls = r.type === "transfer" ? "res transfer" : "res" + (r.track === "bully" ? " bully" : r.track === "appeal" ? " appeal" : "");
     let h = `<div class="${cls}">`;
-    if (r.type === "transfer" && r.track !== "appeal") h += `<span class="tag">轉出：本站不展開後續流程</span>`;
+    if (r.type === "transfer" && r.track !== "appeal") h += `<span class="tag">轉出：本站未列後續流程</span>`;
     if (r.type === "transfer" && r.track === "appeal") h += `<span class="tag">注意</span>`;
     h += `<h3 id="rh" tabindex="-1">${esc(r.title)}</h3><ul>${r.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul><p class="law">依據：${refsText(r.refs)}</p>`;
     if (r.type === "transfer" && r.track !== "appeal") h += `<p class="foot24">${esc(S.triage.transferFootnote)}（<a href="#${r.track === "gender" ? "G01" : "B01"}">${r.track === "gender" ? "G01" : "B01"} 知悉與 24 小時通報</a>）</p>`;
@@ -123,37 +123,37 @@
     const want = h ? "datetime-local" : "date";
     inp.value = ""; if (inp.type !== want) inp.type = want; // 換期限就清空：起算點名稱不同，不沿用舊日期，也不替使用者補時間
     $("startLbl").textContent = "起算日：" + r.triggerLabel + (h ? "（含時間）" : "");
-    const how = r.unit === "workDay" ? `只數上班日，週末、國定假日不算，颱風等停班日沒有扣除；目前只能算到 ${rocDate(S.meta.holidayCoverage.to)}` : r.unit === "hour" ? "即時起算，假日照算" : r.unit === "month" ? "以月計算，當天不算、從隔天開始" : "日曆日，當天不算、從隔天開始數";
+    const how = r.unit === "workDay" ? `僅計上班日，不含週末及國定假日；天然災害停班日未扣除；假日資料收錄至 ${rocDate(S.meta.holidayCoverage.to)}` : r.unit === "hour" ? "即時起算，遇假日不順延" : r.unit === "month" ? "以月計算，始日不計" : "以日計算，始日不計";
     let info = `<b>${r.amount} ${D.UNIT[r.unit]}</b>｜${how}<br>起算點：${esc(r.triggerNote)}<br>法源：${refsText(r.lawRefs)}`;
     if (r.extension) info += r.extension.totalOnly ? `<br>可延長，延長期間合計不得逾 ${r.extension.eachAmount} ${D.UNIT[r.extension.eachUnit]}；延長應通知：${esc(r.extension.notify.join("、"))}` : `<br>可延長，以 ${r.extension.maxTimes} 次為限，每次不得逾 ${r.extension.eachAmount} ${D.UNIT[r.extension.eachUnit]}；延長應通知：${esc(r.extension.notify.join("、"))}`;
-    info += `<br><a href="#${esc(r.nodeId)}">看 ${esc(r.nodeId)} 查核卡</a>`;
+    info += `<br><a href="#${esc(r.nodeId)}">檢視 ${esc(r.nodeId)} 查核卡</a>`;
     $("dinfo").innerHTML = info;
     renderCalc();
   }
   function renderCalc() {
     const r = curRule(), box = $("res");
     const res = D.compute(r, $("dstart").value, st.ext, S.cal);
-    if (res.status === "empty" || res.status === "needTime") { box.innerHTML = `<p class="empty">填入「${esc(r.triggerLabel)}」${res.status === "needTime" ? "和時間" : ""}，這裡會顯示到期日。</p>`; return; }
+    if (res.status === "empty" || res.status === "needTime") { box.innerHTML = `<p class="empty">請輸入「${esc(r.triggerLabel)}」${res.status === "needTime" ? "及時間" : ""}，以計算到期日。</p>`; return; }
     if (res.status === "invalid") { box.innerHTML = `<p class="empty">日期格式不正確。</p>`; return; }
-    if (res.status === "outOfRange" && res.before) { box.innerHTML = `<p><b>國定假日從 ${esc(D.fmt.keyToAd(res.coverageStart))} 才開始有，這個期限要自己數。</b></p><p class="law">要知道哪幾天放假才能數工作日，所以超過這一天就不算。</p>`; return; }
+    if (res.status === "outOfRange" && res.before) { box.innerHTML = `<p><b>國定假日資料自 ${esc(D.fmt.keyToAd(res.coverageStart))} 起收錄，本期限請自行計算。</b></p><p class="law">工作日須依假日資料計算，逾收錄範圍者不予計算。</p>`; return; }
     if (res.status === "outOfRange") {
-      box.innerHTML = `<p><b>國定假日只放到 ${D.fmt.roc(D.toT(+res.coverageEnd.slice(0, 4), +res.coverageEnd.slice(4, 6), +res.coverageEnd.slice(6)))}（${D.fmt.keyToAd(res.coverageEnd)}），這個期限要自己數。</b></p><p class="law">要知道哪幾天放假才能數工作日，所以超過這一天就不算。</p>`;
+      box.innerHTML = `<p><b>國定假日資料僅收錄至 ${D.fmt.roc(D.toT(+res.coverageEnd.slice(0, 4), +res.coverageEnd.slice(4, 6), +res.coverageEnd.slice(6)))}（${D.fmt.keyToAd(res.coverageEnd)}），本期限請自行計算。</b></p><p class="law">工作日須依假日資料計算，逾收錄範圍者不予計算。</p>`;
       return;
     }
     const notes = [];
-    if (r.whoseDeadline === "party") notes.push(`<span class="party">這是對方的期限</span>，學校不必在這天前做什麼；通知書上寫給對方的期限要對。`);
+    if (r.whoseDeadline === "party") notes.push(`<span class="party">本期限為當事人之期限</span>，學校應於通知書正確記載。`);
     const ro = res.rollover;
-    if (ro && ro.unknown) notes.push("這一天之後的國定假日還沒放進來，看不出這天是不是假日、能不能順延。");
+    if (ro && ro.unknown) notes.push("本日以後之假日資料尚未收錄，無法判斷是否得順延。");
     else if (ro) {
-      notes.push(`這一天是假日，依行政程序法第48條第4項可順延至 ${D.fmt.roc(ro.to)}${ro.saturday && !ro.multi ? "上午" : ""}。上面的日期是不順延的日子，較保守。`);
-      if (ro.multi) notes.push("連續假日的順延請向主管機關確認。");
+      notes.push(`本日為假日，依行政程序法第48條第4項得順延至 ${D.fmt.roc(ro.to)}${ro.saturday && !ro.multi ? "上午" : ""}。上列日期為未順延之末日。`);
+      if (ro.multi) notes.push("遇連續假日之順延，請洽主管機關確認。");
     }
     if (res.ext) notes.push(`已延長 ${res.ext} 次（${res.steps.map((t, i) => `第 ${i + 1} 次到 ${D.fmt.roc(t)}`).join("；")}）。每次延長應通知：${esc(r.extension.notify.join("、"))}。`);
     const tag = D.dueText(res);
     const startTxt = res.unit === "hour" ? `${D.fmt.roc(res.start)} ${D.fmt.time(res.start)}` : D.fmt.roc(res.start);
     box.innerHTML = `<span class="stamp"><span class="t">${esc(r.nodeId)} ${esc(r.label)}｜到期</span><span class="big">${tag}</span><span class="ad">${D.fmt.ad(res.due)}${res.unit === "hour" ? " " + D.fmt.time(res.due) : ""}</span></span>
       <ul class="notes"><li>起算：${esc(r.triggerLabel)} ${startTxt}，${r.amount} ${D.UNIT[r.unit]}</li>${notes.map((n) => `<li>${n}</li>`).join("")}<li class="law">法源：${refsText(r.lawRefs)}</li></ul>
-      <div class="go">${r.extension ? `<button type="button" class="btn" id="bx" ${res.ext >= r.extension.maxTimes ? "disabled" : ""}>${r.extension.totalOnly ? `延長到上限（+${r.extension.eachAmount} 日）` : `延長一次（${res.ext}/${r.extension.maxTimes}）`}</button>${res.ext ? '<button type="button" class="btn sm" id="bxr">取消延長</button>' : ""}` : ""}<button type="button" class="btn seal" id="bc">複製這行</button><span class="copied" id="cpm" role="status"></span></div>`;
+      <div class="go">${r.extension ? `<button type="button" class="btn" id="bx" ${res.ext >= r.extension.maxTimes ? "disabled" : ""}>${r.extension.totalOnly ? `延長到上限（+${r.extension.eachAmount} 日）` : `延長一次（${res.ext}/${r.extension.maxTimes}）`}</button>${res.ext ? '<button type="button" class="btn sm" id="bxr">取消延長</button>' : ""}` : ""}<button type="button" class="btn seal" id="bc">複製本行</button><span class="copied" id="cpm" role="status"></span></div>`;
     const line = D.copyLine(r, res);
     $("bc").addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(line); $("cpm").textContent = "已複製"; }
@@ -167,18 +167,18 @@
   
   function cardHTML(n, idAttr) {
     const rows = [];
-    rows.push(["要做的事", `<ul>${n.todo.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`]);
+    rows.push(["應辦事項", `<ul>${n.todo.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`]);
     let dl = esc(n.deadlineText || "無法定天數");
     if (n.deadlineIds && n.deadlineIds.length) dl += ` ${n.deadlineIds.map((id) => `<button type="button" class="btn seal sm" data-calc="${esc(id)}">算 ${S.dl[id] ? esc(S.dl[id].label) : esc(id)}</button>`).join(" ")}`;
     rows.push(["期限", dl]);
-    if (n.notify && n.notify.length) rows.push(["通知誰", `<ul>${n.notify.map((x) => `<li>${esc(x.who)}${x.written ? "；<b>書面</b>" : "；條文只寫「通知」"}${x.mustInclude && x.mustInclude.length ? `（應載明：${esc(x.mustInclude.join("、"))}）` : ""}</li>`).join("")}</ul>`]);
+    if (n.notify && n.notify.length) rows.push(["通知對象", `<ul>${n.notify.map((x) => `<li>${esc(x.who)}${x.written ? "；<b>書面</b>" : "；條文未規定須以書面"}${x.mustInclude && x.mustInclude.length ? `（應載明：${esc(x.mustInclude.join("、"))}）` : ""}</li>`).join("")}</ul>`]);
     if (n.confidentiality && n.confidentiality.length) rows.push(["保密迴避", `<ul>${n.confidentiality.map((c) => `<li>${esc(c.text)}<span class="law">（${refsText(c.refs)}）</span></li>`).join("")}</ul>`]);
-    if (n.pitfalls && n.pitfalls.length) rows.push(["常見錯誤", `<ol>${n.pitfalls.map((p) => `<li>${esc(p.text)}<span class="law">（${refsText(p.refs)}）</span></li>`).join("")}</ol>`]);
-    if (n.askLine) rows.push(["開會時可以問", `<div class="ask">「${esc(n.askLine)}」</div>`]);
-    rows.push(["法條", n.legal.map((l) => { const href = lawLink(l.lawId, l.article); const name = esc((S.laws[l.lawId]?.name || "") + l.article); return `<p class="lawp">${href ? extA(href, name) : name}${l.verified === "unverified" ? '<span class="pend">待核</span>' : ""}：${esc(l.summary)}</p>`; }).join("") + (n.rulings && n.rulings.length ? `<p class="lawp">相關函釋：${n.rulings.map((id) => refText({ rulingId: id }) + "（" + esc(S.rulings[id]?.subject || "") + "）").join("；")}</p>` : "")]);
+    if (n.pitfalls && n.pitfalls.length) rows.push(["常見疏漏", `<ol>${n.pitfalls.map((p) => `<li>${esc(p.text)}<span class="law">（${refsText(p.refs)}）</span></li>`).join("")}</ol>`]);
+    if (n.askLine) rows.push(["會議時可詢問", `<div class="ask">「${esc(n.askLine)}」</div>`]);
+    rows.push(["法規依據", n.legal.map((l) => { const href = lawLink(l.lawId, l.article); const name = esc((S.laws[l.lawId]?.name || "") + l.article); return `<p class="lawp">${href ? extA(href, name) : name}${l.verified === "unverified" ? '<span class="pend">待核</span>' : ""}：${esc(l.summary)}</p>`; }).join("") + (n.rulings && n.rulings.length ? `<p class="lawp">相關函釋：${n.rulings.map((id) => refText({ rulingId: id }) + "（" + esc(S.rulings[id]?.subject || "") + "）").join("；")}</p>` : "")]);
     if (n.forms && n.forms.length) rows.push(["官方表件", `<ul>${n.forms.map((f) => `<li>${extA(f.url, esc(f.name))}${f.version ? `（${esc(f.version)} 版）` : ""}<span class="law">　${esc(f.source)}</span></li>`).join("")}</ul>`]);
     if (n.localCaveat) rows.push(["地方差異", esc(n.localCaveat)]);
-    if (n.next && n.next.length) rows.push(["下一步", n.next.map((id) => `<a href="#${id}">${id} ${esc(S.node[id]?.short || "")}</a>`).join("、")]);
+    if (n.next && n.next.length) rows.push(["後續節點", n.next.map((id) => `<a href="#${id}">${id} ${esc(S.node[id]?.short || "")}</a>`).join("、")]);
     return `<div class="card"${idAttr ? ` id="${idAttr}"` : ""}><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>`;
   }
   function stages(list) {
@@ -192,9 +192,9 @@
     pressTrack("m", t);
     $("vr").setAttribute("aria-pressed", mode === "route"); $("vt").setAttribute("aria-pressed", mode === "text");
     $("mapLead").textContent = {
-      gender: "行為人是學生的校園性別事件，由事件管轄學校的性平會調查處理。實心的站有法定期限。",
-      bully: "學生對學生的校園霸凌事件，由調查學校處理。實心的站有法定期限。",
-      appeal: "學生或家長不服學校的懲處、措施或決議，向學校申評會提出申訴，不服再向主管機關再申訴。實心的站有法定期限。",
+      gender: "行為人為學生之校園性別事件，由事件管轄學校的性平會調查處理。實心節點為有法定期限者。",
+      bully: "學生對學生之校園霸凌事件，由調查學校處理。實心節點為有法定期限者。",
+      appeal: "學生或家長不服學校的懲處、措施或決議，向學校申評會提出申訴，不服再向主管機關再申訴。實心節點為有法定期限者。",
     }[t];
     $("accept").innerHTML = S.triage.acceptance[t] ? `<div class="accept">${acceptHTML(S.triage.acceptance[t])}</div>` : "";
     const hasDl = (n) => n.deadlineIds && n.deadlineIds.length > 0;
@@ -214,7 +214,7 @@
         pane.className = "cardpane" + LINE_CLASS[t];
         pane.innerHTML = on
           ? `<h3 class="paneh" id="paneh" tabindex="-1"><span class="code">${esc(on.id)}</span> ${esc(on.title)}</h3>${cardHTML(on, "card-" + on.id)}`
-          : `<p class="empty">點左邊的站看查核卡。</p>`;
+          : `<p class="empty">請點選左側節點以檢視查核卡。</p>`;
       }
       box.className = "route" + LINE_CLASS[t];
       box.innerHTML = stages(list).map((s) => `<div class="stage">${esc(s.name)}</div>` + s.nodes.map((n) => `<button type="button" class="stn${hasDl(n) ? " key" : ""}" data-c="${n.id}" aria-expanded="${st.open === n.id}" aria-controls="card-${n.id}"><span class="code">${n.id}</span><span class="nm">${esc(n.short || n.title)}<span class="vh">${hasDl(n) ? "（有法定期限）" : ""}</span></span>${n.deadlineTag ? `<span class="dl">${esc(n.deadlineTag)}</span>` : "<span></span>"}</button>${st.open === n.id && !wide ? cardHTML(n, "card-" + n.id) : ""}`).join("")).join("");
