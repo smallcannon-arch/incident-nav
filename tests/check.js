@@ -42,6 +42,7 @@ for (const n of Object.values(nodes)) {
   (n.deadlineIds || []).forEach((d) => { if (!dl[d]) E(`${n.id} 未知期限 ${d}`); else if (dl[d].nodeId !== n.id && !(d === "G11" && n.id === "G12")) E(`${n.id} 期限 ${d} 的 nodeId 是 ${dl[d].nodeId}`); /* G11、G12 共用同一個 2 個月（規格書 5.2） */ });
   (n.next || []).forEach((x) => { if (!nodes[x]) E(`${n.id} next 指向不存在的 ${x}`); });
   (n.rulings || []).forEach((x) => { if (!rulings[x]) E(`${n.id} 未知函 ${x}`); });
+  (n.forms || []).forEach((x, i) => { if (!x || !x.name || !x.url || !x.source) E(`${n.id}.forms[${i}] 要有 name、url、source`); });
   (n.notify || []).forEach((x, i) => { if (typeof x.written !== "boolean") E(`${n.id}.notify[${i}] written 要是 true/false`); });
 }
 for (const d of dls) { if (!nodes[d.nodeId]) E(`期限 ${d.id} 指向不存在節點 ${d.nodeId}`); d.lawRefs.forEach((r) => chkRef(r, `期限 ${d.id}`)); if (!nodes[d.nodeId]?.deadlineIds?.includes(d.id)) E(`期限 ${d.id} 沒有被節點 ${d.nodeId} 引用`); }
@@ -94,7 +95,7 @@ if (!html.includes('lang="zh-Hant-TW"')) E("A10：缺 lang");
 if (/style=/.test(app) || /style=/.test(html)) E("CSP：不可用 inline style 屬性");
 if (/\son[a-z]+=/i.test(html)) E("CSP：HTML 不可用 inline 事件");
 // data 內的外部連結只允許法規網站
-for (const s of strs([laws, nodes, triage, rulings, dls])) for (const m of s.match(/https?:\/\/[^\s"]+/g) || []) if (!/^https:\/\/(law\.moj\.gov\.tw|edu\.law\.moe\.gov\.tw)\//.test(m)) E(`P2：資料檔外部連結不在允許清單 ${m}`);
+for (const s of strs([laws, nodes, triage, rulings, dls])) for (const m of s.match(/https?:\/\/[^\s"]+/g) || []) if (!/^https:\/\/(law\.moj\.gov\.tw|edu\.law\.moe\.gov\.tw|bully\.moe\.edu\.tw|www\.gender\.edu\.tw|friendlycampus\.k12ea\.gov\.tw)\//.test(m)) E(`P2：資料檔外部連結不在允許清單 ${m}`);
 // P10：常見個資樣式
 for (const s of strs([nodes, triage])) if (/\d{4}-\d{2}-\d{2}/.test(s) && !/verifiedOn/.test(s)) { /* 日期字串僅允許在 verifiedOn */ }
 

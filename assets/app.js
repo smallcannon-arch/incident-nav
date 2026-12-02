@@ -177,7 +177,7 @@
     if (n.pitfalls && n.pitfalls.length) rows.push(["常見錯誤", `<ol>${n.pitfalls.map((p) => `<li>${esc(p.text)}<span class="law">（${refsText(p.refs)}）</span></li>`).join("")}</ol>`]);
     if (n.askLine) rows.push(["開會時可以問", `<div class="ask">「${esc(n.askLine)}」</div>`]);
     rows.push(["法條", n.legal.map((l) => { const href = lawLink(l.lawId, l.article); const name = esc((S.laws[l.lawId]?.name || "") + l.article); return `<p class="lawp">${href ? extA(href, name) : name}${l.verified === "unverified" ? '<span class="pend">待核</span>' : ""}：${esc(l.summary)}</p>`; }).join("") + (n.rulings && n.rulings.length ? `<p class="lawp">相關函釋：${n.rulings.map((id) => refText({ rulingId: id }) + "（" + esc(S.rulings[id]?.subject || "") + "）").join("；")}</p>` : "")]);
-    if (n.forms && n.forms.length) rows.push(["表件", `<ul>${n.forms.map((f) => `<li>${esc(typeof f === "string" ? f : f.name)}</li>`).join("")}</ul>`]);
+    if (n.forms && n.forms.length) rows.push(["官方表件", `<ul>${n.forms.map((f) => `<li>${extA(f.url, esc(f.name))}${f.version ? `（${esc(f.version)} 版）` : ""}<span class="law">　${esc(f.source)}</span></li>`).join("")}</ul><p class="law">點了會開官方網站，請下載最新版本使用。</p>`]);
     if (n.localCaveat) rows.push(["地方差異", esc(n.localCaveat)]);
     if (n.next && n.next.length) rows.push(["下一步", n.next.map((id) => `<a href="#${id}">${id} ${esc(S.node[id]?.short || "")}</a>`).join("、")]);
     return `<div class="card"${idAttr ? ` id="${idAttr}"` : ""}><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl><p class="anchor">這張卡的網址：#${n.id}</p></div>`;

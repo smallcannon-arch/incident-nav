@@ -80,7 +80,18 @@
       }
     ],
     "rulings": [],
-    "forms": [],
+    "forms": [
+      {
+        "name": "申訴書（學生本人、法定代理人、學生自治組織）、申訴人自我檢核表、委任書、選定代表人聲明書、輔佐人選任書",
+        "source": "國教署友善校園學生事務資訊網",
+        "url": "https://friendlycampus.k12ea.gov.tw/StudentAffairs/663/7452/632"
+      },
+      {
+        "name": "113 年學生申訴宣導手冊（含國中小申訴書、代理人選任書格式）",
+        "source": "國教署友善校園學生事務資訊網",
+        "url": "https://friendlycampus.k12ea.gov.tw/StudentAffairs/663/95/1"
+      }
+    ],
     "notify": [],
     "confidentiality": [],
     "pitfalls": [
@@ -394,7 +405,13 @@
       }
     ],
     "rulings": [],
-    "forms": [],
+    "forms": [
+      {
+        "name": "撤回申訴書",
+        "source": "國教署友善校園學生事務資訊網",
+        "url": "https://friendlycampus.k12ea.gov.tw/StudentAffairs/663/7452/632"
+      }
+    ],
     "notify": [
       {
         "who": "申訴人及其法定代理人",
@@ -513,7 +530,13 @@
       }
     ],
     "rulings": [],
-    "forms": [],
+    "forms": [
+      {
+        "name": "申評會會議議程示例",
+        "source": "國教署友善校園學生事務資訊網",
+        "url": "https://friendlycampus.k12ea.gov.tw/StudentAffairs/663/7452/632"
+      }
+    ],
     "notify": [],
     "confidentiality": [],
     "pitfalls": [
@@ -1069,7 +1092,13 @@
       }
     ],
     "rulings": [],
-    "forms": [],
+    "forms": [
+      {
+        "name": "評議決定書示例（不受理、有理由、無理由）",
+        "source": "國教署友善校園學生事務資訊網",
+        "url": "https://friendlycampus.k12ea.gov.tw/StudentAffairs/663/7452/632"
+      }
+    ],
     "notify": [
       {
         "who": "申訴人",
